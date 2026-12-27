@@ -1,278 +1,70 @@
-# Customer Churn Prediction and Revenue Impact Modeling
+# Customer Churn at Scale
 
-Developed a machine learning model to predict customer churn for telecom, SaaS, and subscription-based businesses.
+Which customers of a music streaming service will leave next month, and whom should the company call first?
 
-The project focused on delivering measurable business impact by optimizing constrained recall, improving campaign ROI, and building deployable, production-ready machine learning systems.
+This project works with real data from KKBox: 23 million payments, 410 million days of listening and 6.8 million customers. It turns 34 GB of raw files into 30 facts per customer with Spark, and predicts who will leave using only what was known before the month started.
 
----
+## What makes it different
 
-## 1. Business Context
+**The model can't see the future.** To predict February, it gets data up to 31 January and nothing later. All data goes through one function that cuts off later days. A test adds payments and listening from the future and fails if even one fact changes.
 
-Churn usually recognized only after revenue erosion becomes measurable. At that point, recovery becomes significantly more expensive.
+**The official answers have a problem.** KKBox says who left in February 2017, but I could rebuild 99.7% of those answers with a rule that ignores early payments. 29% of the "leavers" had already paid for more time before their membership ended. This project uses the stricter rule from the code that KKBox published, where an early payment counts as staying.
 
-Retention is structurally cheaper than acquisition. However, many organizations still rely on broad, untargeted retention campaigns because predictive targeting capabilities are weak.
+**It is tested month after month.** The model learns from past months, predicts the next one, and moves on, like in a real company. It only learns from months whose answers were already known at that time.
 
-**Executive Question**
+## First exam, with the official answers
 
-Customers are most likely to churn in next 30 days, & within fixed campaign budget, many of them can realistically be retained?
+Trained on February 2017, tested on 970,960 customers in March 2017. The company can call 5% of them.
 
-### Project Objective
+| How to choose whom to call | Calls that reach a leaver | Leavers found | Log loss |
+|---|---|---|---|
+| Same chance for everyone | 9.0% | 5.0% | 0.3075 |
+| Small table with three facts | 50.4% | 28.0% | 0.2276 |
+| Model | 73.5% | 40.9% | 0.2038 |
+| Model that sees the future | 93.7% | 52.1% | 0.1442 |
 
-Build a churn prediction framework that:
+The last row is a warning, not a result. It shows how good a model looks when data from the month itself slips in.
 
-- Identifies high-risk customers  
-- Maximizes recall under outreach capacity constraints  
-- Quantifies expected revenue preservation  
-- Provides interpretable drivers for action  
+These numbers use the official answers, so some of the "leavers" had already paid. The monthly replay with the stricter rule is in progress.
 
-The primary goal is financial impact, not accuracy optimization.
+## What it can't tell
 
----
+- **Whether a call helps.** The data doesn't say what happens when a customer is contacted, so this project says "at risk", never "saved".
+- **What happens today.** The data ends in March 2017.
+- **Which payment came first on the same day.** The data has dates but no clock times. Two facts tell the model when someone paid and cancelled on the same day.
 
-## 2. Dataset Overview
+## How to run it
 
-**Primary Dataset:** Telco Customer Churn  
+You need Python 3.11 or newer, Java 21, about 100 GB of free space, and a Kaggle account.
 
-- Total records: 7,043  
-- Churn rate: ~26.5%  
-
-**File Path**
-```
-data/Telco-Customer-Churn.csv
-```
-
-### Feature Categories
-
-**Demographics**
-- Gender  
-- SeniorCitizen  
-- Partner  
-- Dependents  
-
-**Service Usage**
-- InternetService  
-- StreamingTV  
-- OnlineSecurity  
-- TechSupport  
-
-**Account Attributes**
-- Tenure  
-- Contract  
-- MonthlyCharges  
-- TotalCharges  
-
-**Target Variable**
-- Churn (Yes / No)
-
-The class distribution is moderately imbalanced, with churn accounting for roughly 27% of the observations.
-
----
-
-## 3. Exploratory Data Analysis Findings
-
-Key patterns observed:
-
-- Month-to-month contracts churn at 3 to 4 times the rate of long-term contracts  
-- Low tenure combined with high monthly charges defines the highest-risk cohort  
-- Absence of OnlineSecurity and TechSupport increases churn probability  
-- Electronic check payment method correlates with churn  
-- Senior citizens exhibit slightly higher churn rates  
-
-### Modeling Implications
-
-- Stratified cross-validation is mandatory  
-- Precision-Recall curves are more informative than ROC curves  
-- Threshold tuning is not optional  
-
-A default probability threshold of 0.5 ignores campaign economics and is therefore unrealistic.
-
----
-
-## 4. Feature Engineering
-
-Enhancements introduced:
-
-- Tenure banding  
-- Revenue-to-tenure ratio  
-- Aggregated service count  
-- Binary encoding of contract types  
-- Interaction term between tenure and monthly charges  
-- Log transformation for skewed monetary variables  
-
-Final engineered feature set contains approximately 20 variables.
-
-All preprocessing steps are encapsulated within **scikit-learn pipelines** to prevent data leakage.
-
-
----
-
-## 5. Modeling Framework
-
-### Validation Design
-
-- 5-fold stratified cross-validation  
-- 20% hold-out test split  
-- Fixed random seed set to 2025  
-- Optuna-based hyperparameter optimization with 60 to 120 trials per model  
-- End-to-end pipeline validation  
-
-### Primary Business Metric
-
-Recall at approximately 30% precision.
-
-Interpretation:
-
-If outreach capacity allows contacting 30% of customers, how many churners are captured?
-
-PR-AUC is prioritized due to class imbalance.
-
----
-
-## 6. Model Benchmarking
-
-| Model                | ROC-AUC | PR-AUC | Recall @ ~30% Precision | F1 (Churn) |
-|----------------------|---------|--------|--------------------------|------------|
-| CatBoost             | 0.90    | 0.69   | 0.79                     | 0.60       |
-| LightGBM             | 0.895   | 0.685  | 0.78                     | 0.595      |
-| XGBoost              | 0.892   | 0.678  | 0.77                     | 0.59       |
-| HistGradientBoosting | 0.885   | 0.66   | 0.75                     | 0.57       |
-| Random Forest        | 0.87    | 0.63   | 0.72                     | 0.54       |
-| Logistic Regression  | 0.85    | 0.59   | 0.68                     | 0.51       |
-
-### Interpretation
-
-A small difference in ROC performance is rarely actionable.
-
-However, a 10% improvement in recall under a fixed campaign capacity can directly increase retained revenue.
-
-For 1,500 churners per cycle:
-
-- CatBoost identifies approximately 1,185  
-- Logistic Regression identifies approximately 1,020  
-
-That is 165 additional high-risk customers identified per cycle. Model choice affects revenue outcomes.
-
----
-
-## 7. Final Model Selection
-
-Selected model: CatBoost
-
-Rationale:
-
-- Highest PR-AUC  
-- Strong recall in the high-recall operating region  
-- Stable cross-validation performance  
-- Native handling of categorical variables  
-- Minimal preprocessing overhead  
-
-Churn behavior is nonlinear. Gradient boosting methods consistently outperform linear baselines in this context.
-
----
-
-## 8. Business Impact Simulation
-
-Assumptions:
-
-- 7,000 customers  
-- 1,500 churn events per cycle  
-- Recall of 79%  
-- 2,200 customers contacted  
-- Retention cost per contact: $20  
-- Offer conversion rate: 15%  
-- Average revenue per user: $60  
-
-Estimated retained customers: approximately 330  
-Monthly revenue preserved: approximately $19,800  
-Campaign cost: approximately $44,000  
-
-Conclusion:
-
-Recall without cost modeling is insufficient. Profitability depends on threshold optimization and lifetime value integration.
-
----
-
-## 9. Explainability Layer
-
-SHAP analysis applied to CatBoost.
-
-Top drivers of churn:
-
-- Short tenure  
-- Month-to-month contracts  
-- High monthly charges  
-- Absence of online security  
-- Electronic check payments  
-
-These drivers support targeted, actionable retention strategies rather than generic discounting.
-
----
-
-## 10. Deployment Architecture
-
-Production-oriented flow:
-
-1. Nightly batch scoring  
-2. Store churn probability in CRM  
-3. Risk-based segmentation  
-4. Automated campaign triggering  
-5. Scheduled retraining each quarter  
-6. Data and prediction drift monitoring  
-
-Optional tooling stack:
-
-- FastAPI  
-- MLflow  
-- Docker  
-- Airflow  
-- Evidently  
-
-The architecture is built for operational deployment rather than notebook-level experimentation.
-
----
-
-## 11. Repository Structure
+The data isn't in this repository, because its rules don't allow sharing it. Download it from the [KKBox competition](https://www.kaggle.com/c/kkbox-churn-prediction-challenge/data), accept the rules there, and unpack all files into `~/ml-projects/kkbox-data/csv`.
 
 ```
-Customer-Churn-Analysis/
-│
-├── data/
-├── notebooks/
-├── src/
-├── models/
-├── reports/
-├── requirements.txt
-└── README.md
-```
-
-
-All production logic resides in `src/`.  
-Notebooks are used strictly for exploration.
-
----
-
-## 12. Setup Instructions
-
-```bash
-git clone https://github.com/stageor/Customer-Churn-Analysis.git
-cd Customer-Churn-Analysis
-
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
-
 pip install -r requirements.txt
 
-python src/models/train_model.py --model catboost --save
+python -m pytest -q
+python make_tables.py
+python make_facts.py
+python make_facts.py peek
+python train_model.py
+python who_left.py
+python make_replay.py
+python replay.py
+```
 
----
+| File | What it does |
+|---|---|
+| `make_tables.py` | turns the CSV files into Parquet tables |
+| `make_facts.py` | builds 30 facts per customer, only from days that were already known |
+| `train_model.py` | trains the first model and compares it with simpler ways |
+| `who_left.py` | decides who left, and checks the official answers |
+| `make_replay.py` | builds answers and facts for 15 months |
+| `replay.py` | learns from the past, predicts the next month, and repeats |
 
-## 13. Future Extensions
+The tests need no download. They use a few made-up customers.
 
-- Survival analysis for time-to-churn  
-- Cost-sensitive learning  
-- Uplift modeling  
-- Real-time scoring API  
-- Customer lifetime value integration  
-- Continuous performance monitoring  
+## First version
 
----
+The folder `first_version` holds my earlier Power BI dashboard and the small Telco dataset (7,043 customers) behind it.

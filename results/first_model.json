@@ -1,0 +1,97 @@
+{
+  "train_month": "2017-02",
+  "exam_month": "2017-03",
+  "trees": 205,
+  "all customers": {
+    "same chance for everyone": {
+      "customers": 970960,
+      "left": 0.0899,
+      "average_chance": 0.0639,
+      "log_loss": 0.3075,
+      "roc_auc": 0.5,
+      "average_precision": 0.0899,
+      "called": 48548,
+      "called_who_left": 0.0896,
+      "leavers_found": 0.0498
+    },
+    "small table": {
+      "customers": 970960,
+      "left": 0.0899,
+      "average_chance": 0.0656,
+      "log_loss": 0.2276,
+      "roc_auc": 0.7883,
+      "average_precision": 0.3657,
+      "called": 48548,
+      "called_who_left": 0.504,
+      "leavers_found": 0.2802
+    },
+    "model": {
+      "customers": 970960,
+      "left": 0.0899,
+      "average_chance": 0.0638,
+      "log_loss": 0.2038,
+      "roc_auc": 0.8669,
+      "average_precision": 0.5986,
+      "called": 48548,
+      "called_who_left": 0.7351,
+      "leavers_found": 0.4087
+    },
+    "model that sees future": {
+      "customers": 970960,
+      "left": 0.0899,
+      "average_chance": 0.0755,
+      "log_loss": 0.1442,
+      "roc_auc": 0.9365,
+      "average_precision": 0.8185,
+      "called": 48548,
+      "called_who_left": 0.9373,
+      "leavers_found": 0.521
+    }
+  },
+  "only customers not seen in training": {
+    "same chance for everyone": {
+      "customers": 89259,
+      "left": 0.3984,
+      "average_chance": 0.0639,
+      "log_loss": 1.1353,
+      "roc_auc": 0.5,
+      "average_precision": 0.3984,
+      "called": 4463,
+      "called_who_left": 0.3914,
+      "leavers_found": 0.0491
+    },
+    "small table": {
+      "customers": 89259,
+      "left": 0.3984,
+      "average_chance": 0.2087,
+      "log_loss": 0.6239,
+      "roc_auc": 0.7682,
+      "average_precision": 0.5955,
+      "called": 4463,
+      "called_who_left": 0.6319,
+      "leavers_found": 0.0793
+    },
+    "model": {
+      "customers": 89259,
+      "left": 0.3984,
+      "average_chance": 0.287,
+      "log_loss": 0.4835,
+      "roc_auc": 0.8552,
+      "average_precision": 0.7617,
+      "called": 4463,
+      "called_who_left": 0.9294,
+      "leavers_found": 0.1167
+    },
+    "model that sees future": {
+      "customers": 89259,
+      "left": 0.3984,
+      "average_chance": 0.2947,
+      "log_loss": 0.3545,
+      "roc_auc": 0.9487,
+      "average_precision": 0.9183,
+      "called": 4463,
+      "called_who_left": 0.9917,
+      "leavers_found": 0.1245
+    }
+  }
+}
