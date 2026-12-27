@@ -4,19 +4,32 @@
 
 Which customers of a music streaming service will leave next month, and whom should the company call first?
 
-**Try it: [stageor.github.io/Customer-Churn-Analysis](https://stageor.github.io/Customer-Churn-Analysis/)**. Choose how many calls you can make and see how many leavers you reach. The results are real, the customers on the list are invented.
-
 This project works with real data from KKBox: 23 million payments, 410 million days of listening and 6.8 million customers. It turns 34 GB of raw files into 30 facts per customer with Spark, and predicts who will leave using only what was known before the month started.
 
-## What makes it different
+**[Try it](https://stageor.github.io/Customer-Churn-Analysis/)** | **[Results](#results)** | **[How it is built](#how-it-is-built)**
 
-**The model can't see the future.** To predict February, it gets data up to 31 January and nothing later. All data goes through one function that cuts off later days. A test adds payments and listening from the future and fails if even one fact changes.
+<a href="https://stageor.github.io/Customer-Churn-Analysis/"><img src="docs/picture.png" width="760" alt="Each dot is one of 1,000 customers. With calls to 5% of the customers the model reaches 52% of those who leave"></a>
 
-**The official answers have a problem.** KKBox says who left in February 2017, but I could rebuild 99.7% of those answers with a rule that ignores early payments. 29% of the "leavers" had already paid for more time before their membership ended. This project uses the stricter rule from the code that KKBox published, where an early payment counts as staying.
+*1,000 dots stand for all customers of a month. The filled orange ones are leavers you reach. Choose how many calls you can make and see how many leavers you find. The results are real, the customers on the list are invented.*
 
-**Some payments are missing, and the program finds them.** In March 2016, 18% of customers seemed to leave. About half of them used the same payment method, 90% of those were still listening to music, and 87% paid again in July. Their payments were simply not in the data. The program now looks for groups with automatic payment where 20% or more seem to leave at once (normal is 1 or 2%) and leaves them out, because nobody can know who really left. That is 1.8% of the 11.6 million records of paying customers.
+## In short
 
-**It is tested month after month.** The model learns from past months, predicts the next one, and moves on, like in a real company. It only learns from months whose answers were already known at that time.
+| If the company calls 5% of its customers | Leavers found |
+|---|---|
+| Calling at random | 5% |
+| Small table with three facts | 32% |
+| **This model, tested on 8 months it had never seen** | **52%** |
+
+### Built with
+
+| Tool | What it does here |
+|---|---|
+| Python | the whole program |
+| Apache Spark | reads the 34 GB and makes 30 facts per customer |
+| Parquet | a file format, so a program opens only the months it needs |
+| scikit-learn | trains the models |
+| pytest | 32 tests, one of them checks that the model can not see the future |
+| GitHub Actions | runs the tests after every push |
 
 ## Results
 
@@ -37,37 +50,15 @@ Eight exam months, July 2016 to February 2017, with 750,000 to 875,000 paying cu
 
 Free trials are not counted. In November 2016, 96% of the customers on a free 7-day trial left. Finding them is easy and makes any model look better than it is.
 
-## Second model: when will a customer leave?
+## What makes it different
 
-The first model looks one month ahead. The second one uses survival analysis to give the chance of leaving within 30, 60, 90, 120, 150 and 180 days. Customers who are still there when the data ends are not thrown away and not counted as leavers. The model only learns that they stayed at least that long.
+**The model can't see the future.** To predict February, it gets data up to 31 January and nothing later. All data goes through one function that cuts off later days. A test adds payments and listening from the future and fails if even one fact changes.
 
-It was trained with everything known on 31 August 2016 and then followed 819,500 paying customers for 180 days. The answer is known for 805,428 of them, and 15.5% left.
+**The official answers have a problem.** KKBox says who left in February 2017, but I could rebuild 99.7% of those answers with a rule that ignores early payments. 29% of the "leavers" had already paid for more time before their membership ended. This project uses the stricter rule from the code that KKBox published, where an early payment counts as staying.
 
-| Way, after 180 days | Expected to leave | Calls that reach a leaver | Leavers found | Log loss |
-|---|---|---|---|---|
-| Same chance for everyone | 18.2% | 15.5% | 5.0% | 0.4340 |
-| Small table with three facts | 17.5% | 45.5% | 14.7% | **0.3957** |
-| Risk of the first 30 days, repeated | 18.0% | 50.9% | 16.4% | 0.5203 |
-| **Survival model** | 16.0% | **53.0%** | **17.1%** | 0.4407 |
+**Some payments are missing, and the program finds them.** In March 2016, 18% of customers seemed to leave. About half of them used the same payment method, 90% of those were still listening to music, and 87% paid again in July. Their payments were simply not in the data. The program now looks for groups with automatic payment where 20% or more seem to leave at once (normal is 1 or 2%) and leaves them out, because nobody can know who really left. That is 1.8% of the 11.6 million records of paying customers.
 
-- **It is good at the order.** Its call list is the best of the four, and it beats the simple idea "same risk every month" at all six points in time.
-- **Its percentages can't be trusted yet.** The small table has a better log loss. The survival model is too sure of itself: in the safest tenth it expected about 1% to leave, but 6% did. In the riskiest tenth it expected 65%, but 47% did. (Both numbers come from a smaller copy of the model, checked on 30% of the customers.)
-- **One improvement didn't last.** In a test on May 2016, leaving out facts that can only grow over time, such as the number of payments, raised the right calls after 90 days from 40.5% to 56.2%. In the exam it made almost no difference.
-
-This exam was seen three times: once with a mistake in the training rows, once after fixing it, and once after leaving out the growing facts. So it is a little less strict than a first look.
-
-## What happens when a model sees the future
-
-This first exam used the official answers: trained on February 2017, tested on 970,960 customers in March 2017.
-
-| How to choose whom to call | Calls that reach a leaver | Leavers found | Log loss |
-|---|---|---|---|
-| Same chance for everyone | 9.0% | 5.0% | 0.3075 |
-| Small table with three facts | 50.4% | 28.0% | 0.2276 |
-| Model | 73.5% | 40.9% | 0.2038 |
-| Model that sees the future | 93.7% | 52.1% | 0.1442 |
-
-The last row is a warning, not a result. It shows how good a model looks when data from the month itself slips in. All numbers in this table are too kind, because some of the official "leavers" had already paid.
+**It is tested month after month.** The model learns from past months, predicts the next one, and moves on, like in a real company. It only learns from months whose answers were already known at that time.
 
 ## How it is built
 
@@ -91,6 +82,44 @@ flowchart LR
 | A new model every month | An old model falls behind after its first month | One model for the whole year |
 
 **With ten times more data** the same Spark code could run on a group of computers, because it already works in pieces. The training would need a change: it would have to learn from a part of the customers, or also move to Spark. In a company, a scheduler would start the programs every month, and an alarm would stop the run when a payment method suddenly loses 20% of its customers.
+
+<details>
+<summary><b>Second model: when will a customer leave?</b></summary>
+
+The first model looks one month ahead. The second one uses survival analysis to give the chance of leaving within 30, 60, 90, 120, 150 and 180 days. Customers who are still there when the data ends are not thrown away and not counted as leavers. The model only learns that they stayed at least that long.
+
+It was trained with everything known on 31 August 2016 and then followed 819,500 paying customers for 180 days. The answer is known for 805,428 of them, and 15.5% left.
+
+| Way, after 180 days | Expected to leave | Calls that reach a leaver | Leavers found | Log loss |
+|---|---|---|---|---|
+| Same chance for everyone | 18.2% | 15.5% | 5.0% | 0.4340 |
+| Small table with three facts | 17.5% | 45.5% | 14.7% | **0.3957** |
+| Risk of the first 30 days, repeated | 18.0% | 50.9% | 16.4% | 0.5203 |
+| **Survival model** | 16.0% | **53.0%** | **17.1%** | 0.4407 |
+
+- **It is good at the order.** Its call list is the best of the four, and it beats the simple idea "same risk every month" at all six points in time.
+- **Its percentages can't be trusted yet.** The small table has a better log loss. The survival model is too sure of itself: in the safest tenth it expected about 1% to leave, but 6% did. In the riskiest tenth it expected 65%, but 47% did. (Both numbers come from a smaller copy of the model, checked on 30% of the customers.)
+- **One improvement didn't last.** In a test on May 2016, leaving out facts that can only grow over time, such as the number of payments, raised the right calls after 90 days from 40.5% to 56.2%. In the exam it made almost no difference.
+
+This exam was seen three times: once with a mistake in the training rows, once after fixing it, and once after leaving out the growing facts. So it is a little less strict than a first look.
+
+</details>
+
+<details>
+<summary><b>What happens when a model sees the future</b></summary>
+
+This first exam used the official answers: trained on February 2017, tested on 970,960 customers in March 2017.
+
+| How to choose whom to call | Calls that reach a leaver | Leavers found | Log loss |
+|---|---|---|---|
+| Same chance for everyone | 9.0% | 5.0% | 0.3075 |
+| Small table with three facts | 50.4% | 28.0% | 0.2276 |
+| Model | 73.5% | 40.9% | 0.2038 |
+| Model that sees the future | 93.7% | 52.1% | 0.1442 |
+
+The last row is a warning, not a result. It shows how good a model looks when data from the month itself slips in. All numbers in this table are too kind, because some of the official "leavers" had already paid.
+
+</details>
 
 ## What it can't tell
 
@@ -137,6 +166,9 @@ python make_page_data.py
 
 The tests need no download. They use a few made-up customers.
 
-## First version
+<details>
+<summary><b>First version</b></summary>
 
 The folder `first_version` holds my earlier Power BI dashboard and the small Telco dataset (7,043 customers) behind it.
+
+</details>
