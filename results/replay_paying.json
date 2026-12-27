@@ -1,0 +1,645 @@
+{
+  "left_out": {
+    "2015-12": 29844,
+    "2016-01": 15948,
+    "2016-02": 39072,
+    "2016-03": 88908,
+    "2016-04": 5252,
+    "2016-05": 13212,
+    "2016-06": 3400,
+    "2016-07": 0,
+    "2016-08": 0,
+    "2016-09": 0,
+    "2016-10": 0,
+    "2016-11": 0,
+    "2016-12": 19211,
+    "2017-01": 0,
+    "2017-02": 0
+  },
+  "months": {
+    "2016-07": {
+      "learned_from": [
+        "2015-12",
+        "2016-01",
+        "2016-02",
+        "2016-03",
+        "2016-04",
+        "2016-05"
+      ],
+      "ways": {
+        "same chance for everyone": {
+          "customers": 751030,
+          "left": 0.0404,
+          "average_chance": 0.0462,
+          "log_loss": 0.1695,
+          "roc_auc": 0.5,
+          "average_precision": 0.0404,
+          "called": 37552,
+          "called_who_left": 0.0408,
+          "leavers_found": 0.0506
+        },
+        "small table": {
+          "customers": 751030,
+          "left": 0.0404,
+          "average_chance": 0.044,
+          "log_loss": 0.1189,
+          "roc_auc": 0.8536,
+          "average_precision": 0.2248,
+          "called": 37552,
+          "called_who_left": 0.2516,
+          "leavers_found": 0.3117
+        },
+        "old model, never trained again": {
+          "customers": 751030,
+          "left": 0.0404,
+          "average_chance": 0.0441,
+          "log_loss": 0.1057,
+          "roc_auc": 0.9217,
+          "average_precision": 0.425,
+          "called": 37552,
+          "called_who_left": 0.4113,
+          "leavers_found": 0.5096
+        },
+        "new model from newest month": {
+          "customers": 751030,
+          "left": 0.0404,
+          "average_chance": 0.0447,
+          "log_loss": 0.1133,
+          "roc_auc": 0.9212,
+          "average_precision": 0.3774,
+          "called": 37552,
+          "called_who_left": 0.4151,
+          "leavers_found": 0.5142
+        },
+        "six months, wrong leavers kept": {
+          "customers": 751030,
+          "left": 0.0404,
+          "average_chance": 0.0455,
+          "log_loss": 0.1088,
+          "roc_auc": 0.92,
+          "average_precision": 0.3927,
+          "called": 37552,
+          "called_who_left": 0.4012,
+          "leavers_found": 0.497
+        },
+        "new model from six months": {
+          "customers": 751030,
+          "left": 0.0404,
+          "average_chance": 0.0441,
+          "log_loss": 0.1057,
+          "roc_auc": 0.9217,
+          "average_precision": 0.425,
+          "called": 37552,
+          "called_who_left": 0.4113,
+          "leavers_found": 0.5096
+        }
+      }
+    },
+    "2016-08": {
+      "learned_from": [
+        "2016-01",
+        "2016-02",
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06"
+      ],
+      "ways": {
+        "same chance for everyone": {
+          "customers": 783331,
+          "left": 0.037,
+          "average_chance": 0.0467,
+          "log_loss": 0.1593,
+          "roc_auc": 0.5,
+          "average_precision": 0.037,
+          "called": 39167,
+          "called_who_left": 0.0367,
+          "leavers_found": 0.0496
+        },
+        "small table": {
+          "customers": 783331,
+          "left": 0.037,
+          "average_chance": 0.0416,
+          "log_loss": 0.1133,
+          "roc_auc": 0.8421,
+          "average_precision": 0.2145,
+          "called": 39167,
+          "called_who_left": 0.2455,
+          "leavers_found": 0.332
+        },
+        "old model, never trained again": {
+          "customers": 783331,
+          "left": 0.037,
+          "average_chance": 0.0495,
+          "log_loss": 0.1106,
+          "roc_auc": 0.9078,
+          "average_precision": 0.3374,
+          "called": 39167,
+          "called_who_left": 0.3645,
+          "leavers_found": 0.4929
+        },
+        "new model from newest month": {
+          "customers": 783331,
+          "left": 0.037,
+          "average_chance": 0.0497,
+          "log_loss": 0.1277,
+          "roc_auc": 0.9087,
+          "average_precision": 0.2831,
+          "called": 39167,
+          "called_who_left": 0.3635,
+          "leavers_found": 0.4916
+        },
+        "six months, wrong leavers kept": {
+          "customers": 783331,
+          "left": 0.037,
+          "average_chance": 0.0472,
+          "log_loss": 0.1086,
+          "roc_auc": 0.9081,
+          "average_precision": 0.3453,
+          "called": 39167,
+          "called_who_left": 0.3598,
+          "leavers_found": 0.4866
+        },
+        "new model from six months": {
+          "customers": 783331,
+          "left": 0.037,
+          "average_chance": 0.0511,
+          "log_loss": 0.1105,
+          "roc_auc": 0.9065,
+          "average_precision": 0.3482,
+          "called": 39167,
+          "called_who_left": 0.3746,
+          "leavers_found": 0.5065
+        }
+      }
+    },
+    "2016-09": {
+      "learned_from": [
+        "2016-02",
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2016-07"
+      ],
+      "ways": {
+        "same chance for everyone": {
+          "customers": 819500,
+          "left": 0.0395,
+          "average_chance": 0.0466,
+          "log_loss": 0.1669,
+          "roc_auc": 0.5,
+          "average_precision": 0.0395,
+          "called": 40975,
+          "called_who_left": 0.0388,
+          "leavers_found": 0.0491
+        },
+        "small table": {
+          "customers": 819500,
+          "left": 0.0395,
+          "average_chance": 0.0425,
+          "log_loss": 0.1175,
+          "roc_auc": 0.847,
+          "average_precision": 0.2233,
+          "called": 40975,
+          "called_who_left": 0.2574,
+          "leavers_found": 0.3258
+        },
+        "old model, never trained again": {
+          "customers": 819500,
+          "left": 0.0395,
+          "average_chance": 0.0549,
+          "log_loss": 0.1426,
+          "roc_auc": 0.8934,
+          "average_precision": 0.2417,
+          "called": 40975,
+          "called_who_left": 0.3169,
+          "leavers_found": 0.4012
+        },
+        "new model from newest month": {
+          "customers": 819500,
+          "left": 0.0395,
+          "average_chance": 0.0449,
+          "log_loss": 0.1221,
+          "roc_auc": 0.8943,
+          "average_precision": 0.3111,
+          "called": 40975,
+          "called_who_left": 0.3565,
+          "leavers_found": 0.4514
+        },
+        "six months, wrong leavers kept": {
+          "customers": 819500,
+          "left": 0.0395,
+          "average_chance": 0.054,
+          "log_loss": 0.155,
+          "roc_auc": 0.8892,
+          "average_precision": 0.2172,
+          "called": 40975,
+          "called_who_left": 0.291,
+          "leavers_found": 0.3685
+        },
+        "new model from six months": {
+          "customers": 819500,
+          "left": 0.0395,
+          "average_chance": 0.0451,
+          "log_loss": 0.1215,
+          "roc_auc": 0.8983,
+          "average_precision": 0.3184,
+          "called": 40975,
+          "called_who_left": 0.3614,
+          "leavers_found": 0.4576
+        }
+      }
+    },
+    "2016-10": {
+      "learned_from": [
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08"
+      ],
+      "ways": {
+        "same chance for everyone": {
+          "customers": 831414,
+          "left": 0.0364,
+          "average_chance": 0.0447,
+          "log_loss": 0.1572,
+          "roc_auc": 0.5,
+          "average_precision": 0.0364,
+          "called": 41571,
+          "called_who_left": 0.0367,
+          "leavers_found": 0.0503
+        },
+        "small table": {
+          "customers": 831414,
+          "left": 0.0364,
+          "average_chance": 0.0424,
+          "log_loss": 0.1158,
+          "roc_auc": 0.8291,
+          "average_precision": 0.1969,
+          "called": 41571,
+          "called_who_left": 0.2317,
+          "leavers_found": 0.3181
+        },
+        "old model, never trained again": {
+          "customers": 831414,
+          "left": 0.0364,
+          "average_chance": 0.0497,
+          "log_loss": 0.1146,
+          "roc_auc": 0.8909,
+          "average_precision": 0.317,
+          "called": 41571,
+          "called_who_left": 0.3322,
+          "leavers_found": 0.4561
+        },
+        "new model from newest month": {
+          "customers": 831414,
+          "left": 0.0364,
+          "average_chance": 0.0378,
+          "log_loss": 0.1016,
+          "roc_auc": 0.9024,
+          "average_precision": 0.4158,
+          "called": 41571,
+          "called_who_left": 0.3889,
+          "leavers_found": 0.534
+        },
+        "six months, wrong leavers kept": {
+          "customers": 831414,
+          "left": 0.0364,
+          "average_chance": 0.0419,
+          "log_loss": 0.1048,
+          "roc_auc": 0.8986,
+          "average_precision": 0.3958,
+          "called": 41571,
+          "called_who_left": 0.3752,
+          "leavers_found": 0.5152
+        },
+        "new model from six months": {
+          "customers": 831414,
+          "left": 0.0364,
+          "average_chance": 0.0405,
+          "log_loss": 0.1026,
+          "roc_auc": 0.9013,
+          "average_precision": 0.4147,
+          "called": 41571,
+          "called_who_left": 0.3846,
+          "leavers_found": 0.5281
+        }
+      }
+    },
+    "2016-11": {
+      "learned_from": [
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09"
+      ],
+      "ways": {
+        "same chance for everyone": {
+          "customers": 835569,
+          "left": 0.0355,
+          "average_chance": 0.0426,
+          "log_loss": 0.154,
+          "roc_auc": 0.5,
+          "average_precision": 0.0355,
+          "called": 41778,
+          "called_who_left": 0.0344,
+          "leavers_found": 0.0484
+        },
+        "small table": {
+          "customers": 835569,
+          "left": 0.0355,
+          "average_chance": 0.0404,
+          "log_loss": 0.1121,
+          "roc_auc": 0.8329,
+          "average_precision": 0.2017,
+          "called": 41778,
+          "called_who_left": 0.2345,
+          "leavers_found": 0.3303
+        },
+        "old model, never trained again": {
+          "customers": 835569,
+          "left": 0.0355,
+          "average_chance": 0.0517,
+          "log_loss": 0.1316,
+          "roc_auc": 0.8919,
+          "average_precision": 0.2396,
+          "called": 41778,
+          "called_who_left": 0.3192,
+          "leavers_found": 0.4496
+        },
+        "new model from newest month": {
+          "customers": 835569,
+          "left": 0.0355,
+          "average_chance": 0.0349,
+          "log_loss": 0.0973,
+          "roc_auc": 0.9078,
+          "average_precision": 0.4342,
+          "called": 41778,
+          "called_who_left": 0.3898,
+          "leavers_found": 0.549
+        },
+        "six months, wrong leavers kept": {
+          "customers": 835569,
+          "left": 0.0355,
+          "average_chance": 0.037,
+          "log_loss": 0.0995,
+          "roc_auc": 0.9063,
+          "average_precision": 0.4023,
+          "called": 41778,
+          "called_who_left": 0.3817,
+          "leavers_found": 0.5375
+        },
+        "new model from six months": {
+          "customers": 835569,
+          "left": 0.0355,
+          "average_chance": 0.0377,
+          "log_loss": 0.0994,
+          "roc_auc": 0.9063,
+          "average_precision": 0.4049,
+          "called": 41778,
+          "called_who_left": 0.3821,
+          "leavers_found": 0.5381
+        }
+      }
+    },
+    "2016-12": {
+      "learned_from": [
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10"
+      ],
+      "ways": {
+        "same chance for everyone": {
+          "customers": 833510,
+          "left": 0.0368,
+          "average_chance": 0.04,
+          "log_loss": 0.1578,
+          "roc_auc": 0.5,
+          "average_precision": 0.0368,
+          "called": 41676,
+          "called_who_left": 0.0371,
+          "leavers_found": 0.0503
+        },
+        "small table": {
+          "customers": 833510,
+          "left": 0.0368,
+          "average_chance": 0.0391,
+          "log_loss": 0.117,
+          "roc_auc": 0.8241,
+          "average_precision": 0.1981,
+          "called": 41676,
+          "called_who_left": 0.2316,
+          "leavers_found": 0.3144
+        },
+        "old model, never trained again": {
+          "customers": 833510,
+          "left": 0.0368,
+          "average_chance": 0.0481,
+          "log_loss": 0.114,
+          "roc_auc": 0.8802,
+          "average_precision": 0.3785,
+          "called": 41676,
+          "called_who_left": 0.3584,
+          "leavers_found": 0.4866
+        },
+        "new model from newest month": {
+          "customers": 833510,
+          "left": 0.0368,
+          "average_chance": 0.0357,
+          "log_loss": 0.1015,
+          "roc_auc": 0.8905,
+          "average_precision": 0.47,
+          "called": 41676,
+          "called_who_left": 0.4044,
+          "leavers_found": 0.5491
+        },
+        "six months, wrong leavers kept": {
+          "customers": 833510,
+          "left": 0.0368,
+          "average_chance": 0.0376,
+          "log_loss": 0.1018,
+          "roc_auc": 0.8907,
+          "average_precision": 0.4737,
+          "called": 41676,
+          "called_who_left": 0.4045,
+          "leavers_found": 0.5492
+        },
+        "new model from six months": {
+          "customers": 833510,
+          "left": 0.0368,
+          "average_chance": 0.0379,
+          "log_loss": 0.1018,
+          "roc_auc": 0.8906,
+          "average_precision": 0.4733,
+          "called": 41676,
+          "called_who_left": 0.4043,
+          "leavers_found": 0.549
+        }
+      }
+    },
+    "2017-01": {
+      "learned_from": [
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10",
+        "2016-11"
+      ],
+      "ways": {
+        "same chance for everyone": {
+          "customers": 862894,
+          "left": 0.0423,
+          "average_chance": 0.0387,
+          "log_loss": 0.1755,
+          "roc_auc": 0.5,
+          "average_precision": 0.0423,
+          "called": 43145,
+          "called_who_left": 0.0426,
+          "leavers_found": 0.0503
+        },
+        "small table": {
+          "customers": 862894,
+          "left": 0.0423,
+          "average_chance": 0.039,
+          "log_loss": 0.1296,
+          "roc_auc": 0.8246,
+          "average_precision": 0.21,
+          "called": 43145,
+          "called_who_left": 0.2549,
+          "leavers_found": 0.3011
+        },
+        "old model, never trained again": {
+          "customers": 862894,
+          "left": 0.0423,
+          "average_chance": 0.0555,
+          "log_loss": 0.1439,
+          "roc_auc": 0.8689,
+          "average_precision": 0.2882,
+          "called": 43145,
+          "called_who_left": 0.394,
+          "leavers_found": 0.4653
+        },
+        "new model from newest month": {
+          "customers": 862894,
+          "left": 0.0423,
+          "average_chance": 0.0391,
+          "log_loss": 0.113,
+          "roc_auc": 0.8848,
+          "average_precision": 0.4784,
+          "called": 43145,
+          "called_who_left": 0.4704,
+          "leavers_found": 0.5557
+        },
+        "six months, wrong leavers kept": {
+          "customers": 862894,
+          "left": 0.0423,
+          "average_chance": 0.0393,
+          "log_loss": 0.1131,
+          "roc_auc": 0.8838,
+          "average_precision": 0.4847,
+          "called": 43145,
+          "called_who_left": 0.4678,
+          "leavers_found": 0.5525
+        },
+        "new model from six months": {
+          "customers": 862894,
+          "left": 0.0423,
+          "average_chance": 0.0397,
+          "log_loss": 0.1138,
+          "roc_auc": 0.8822,
+          "average_precision": 0.48,
+          "called": 43145,
+          "called_who_left": 0.4567,
+          "leavers_found": 0.5395
+        }
+      }
+    },
+    "2017-02": {
+      "learned_from": [
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10",
+        "2016-11",
+        "2016-12"
+      ],
+      "ways": {
+        "same chance for everyone": {
+          "customers": 875516,
+          "left": 0.0379,
+          "average_chance": 0.0375,
+          "log_loss": 0.1613,
+          "roc_auc": 0.5,
+          "average_precision": 0.0379,
+          "called": 43776,
+          "called_who_left": 0.0371,
+          "leavers_found": 0.0489
+        },
+        "small table": {
+          "customers": 875516,
+          "left": 0.0379,
+          "average_chance": 0.0351,
+          "log_loss": 0.1236,
+          "roc_auc": 0.8039,
+          "average_precision": 0.1871,
+          "called": 43776,
+          "called_who_left": 0.2344,
+          "leavers_found": 0.3091
+        },
+        "old model, never trained again": {
+          "customers": 875516,
+          "left": 0.0379,
+          "average_chance": 0.0507,
+          "log_loss": 0.1416,
+          "roc_auc": 0.8548,
+          "average_precision": 0.2454,
+          "called": 43776,
+          "called_who_left": 0.3379,
+          "leavers_found": 0.4455
+        },
+        "new model from newest month": {
+          "customers": 875516,
+          "left": 0.0379,
+          "average_chance": 0.0382,
+          "log_loss": 0.1162,
+          "roc_auc": 0.8663,
+          "average_precision": 0.3406,
+          "called": 43776,
+          "called_who_left": 0.3701,
+          "leavers_found": 0.488
+        },
+        "six months, wrong leavers kept": {
+          "customers": 875516,
+          "left": 0.0379,
+          "average_chance": 0.0392,
+          "log_loss": 0.1206,
+          "roc_auc": 0.8648,
+          "average_precision": 0.3109,
+          "called": 43776,
+          "called_who_left": 0.3818,
+          "leavers_found": 0.5033
+        },
+        "new model from six months": {
+          "customers": 875516,
+          "left": 0.0379,
+          "average_chance": 0.0381,
+          "log_loss": 0.1163,
+          "roc_auc": 0.8661,
+          "average_precision": 0.3418,
+          "called": 43776,
+          "called_who_left": 0.3881,
+          "leavers_found": 0.5116
+        }
+      }
+    }
+  }
+}

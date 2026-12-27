@@ -10,11 +10,32 @@ This project works with real data from KKBox: 23 million payments, 410 million d
 
 **The official answers have a problem.** KKBox says who left in February 2017, but I could rebuild 99.7% of those answers with a rule that ignores early payments. 29% of the "leavers" had already paid for more time before their membership ended. This project uses the stricter rule from the code that KKBox published, where an early payment counts as staying.
 
+**Some payments are missing, and the program finds them.** In March 2016, 18% of customers seemed to leave. About half of them used the same payment method, 90% of those were still listening to music, and 87% paid again in July. Their payments were simply not in the data. The program now looks for groups with automatic payment where 20% or more seem to leave at once (normal is 1 or 2%) and leaves them out, because nobody can know who really left. That is 1.8% of the 11.6 million records of paying customers.
+
 **It is tested month after month.** The model learns from past months, predicts the next one, and moves on, like in a real company. It only learns from months whose answers were already known at that time.
 
-## First exam, with the official answers
+## Results
 
-Trained on February 2017, tested on 970,960 customers in March 2017. The company can call 5% of them.
+Eight exam months, July 2016 to February 2017, with 750,000 to 875,000 paying customers each. About 4% of them leave every month. The company can call 5% of its customers. The table shows the average of the eight months.
+
+| How to choose whom to call | Calls that reach a leaver | Leavers found | Log loss |
+|---|---|---|---|
+| Same chance for everyone | 3.8% | 5.0% | 0.1627 |
+| Small table with three facts | 24.3% | 31.8% | 0.1185 |
+| Old model, never trained again | 35.4% | 46.3% | 0.1256 |
+| New model every month, from the newest month | 39.5% | 51.7% | 0.1116 |
+| New model every month, from six months, missing payments not removed | 38.3% | 50.1% | 0.1140 |
+| **New model every month, from six months** | **39.5%** | **51.8%** | **0.1090** |
+
+- **With 5% of the calls, the model finds half of all leavers.** That is about ten times better than calling at random.
+- **A model gets old.** After its first month, the model that is never trained again falls behind, and its log loss is worse than that of the small table.
+- **Clean data can matter more than a better model.** In September 2016, removing the false leavers from training raised the right calls from 29.1% to 36.1% with the same model. In most other months the difference was small, and in January 2017 it was slightly worse.
+
+Free trials are not counted. In November 2016, 96% of the customers on a free 7-day trial left. Finding them is easy and makes any model look better than it is.
+
+## What happens when a model sees the future
+
+This first exam used the official answers: trained on February 2017, tested on 970,960 customers in March 2017.
 
 | How to choose whom to call | Calls that reach a leaver | Leavers found | Log loss |
 |---|---|---|---|
@@ -23,13 +44,12 @@ Trained on February 2017, tested on 970,960 customers in March 2017. The company
 | Model | 73.5% | 40.9% | 0.2038 |
 | Model that sees the future | 93.7% | 52.1% | 0.1442 |
 
-The last row is a warning, not a result. It shows how good a model looks when data from the month itself slips in.
-
-These numbers use the official answers, so some of the "leavers" had already paid. The monthly replay with the stricter rule is in progress.
+The last row is a warning, not a result. It shows how good a model looks when data from the month itself slips in. All numbers in this table are too kind, because some of the official "leavers" had already paid.
 
 ## What it can't tell
 
 - **Whether a call helps.** The data doesn't say what happens when a customer is contacted, so this project says "at risk", never "saved".
+- **How it does on months nobody has looked at.** I found some of the missing payments while studying the exam months September and December 2016, so these two are not completely fresh exams. One day of December (19,211 customers) was left out of the exam for the same reason.
 - **What happens today.** The data ends in March 2017.
 - **Which payment came first on the same day.** The data has dates but no clock times. Two facts tell the model when someone paid and cancelled on the same day.
 
@@ -61,7 +81,7 @@ python replay.py
 | `train_model.py` | trains the first model and compares it with simpler ways |
 | `who_left.py` | decides who left, and checks the official answers |
 | `make_replay.py` | builds answers and facts for 15 months |
-| `replay.py` | learns from the past, predicts the next month, and repeats |
+| `replay.py` | finds missing payments, learns from the past, predicts the next month, and repeats |
 
 The tests need no download. They use a few made-up customers.
 
