@@ -4,6 +4,8 @@
 
 Which customers of a music streaming service will leave next month, and whom should the company call first?
 
+**Try it: [stageor.github.io/Customer-Churn-Analysis](https://stageor.github.io/Customer-Churn-Analysis/)**. Choose how many calls you can make and see how many leavers you reach. The results are real, the customers on the list are invented.
+
 This project works with real data from KKBox: 23 million payments, 410 million days of listening and 6.8 million customers. It turns 34 GB of raw files into 30 facts per customer with Spark, and predicts who will leave using only what was known before the month started.
 
 ## What makes it different
@@ -95,6 +97,7 @@ python make_replay.py
 python replay.py
 python when_left.py
 python train_when.py
+python make_page_data.py
 ```
 
 | File | What it does |
@@ -107,6 +110,7 @@ python train_when.py
 | `replay.py` | finds missing payments, learns from the past, predicts the next month, and repeats |
 | `when_left.py` | finds out how many days each customer stayed |
 | `train_when.py` | trains the survival model and tests it over 180 days |
+| `make_page_data.py` | prepares results and invented customers for the page in `docs` |
 
 The tests need no download. They use a few made-up customers.
 

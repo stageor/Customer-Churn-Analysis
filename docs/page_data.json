@@ -1,0 +1,2435 @@
+{
+ "months": [
+  "2016-07",
+  "2016-08",
+  "2016-09",
+  "2016-10",
+  "2016-11",
+  "2016-12",
+  "2017-01",
+  "2017-02"
+ ],
+ "customers_per_month": 824096,
+ "left": 0.0382,
+ "shares": [
+  0.01,
+  0.02,
+  0.03,
+  0.04,
+  0.05,
+  0.06,
+  0.07,
+  0.08,
+  0.09,
+  0.1,
+  0.11,
+  0.12,
+  0.13,
+  0.14,
+  0.15,
+  0.16,
+  0.17,
+  0.18,
+  0.19,
+  0.2
+ ],
+ "results": {
+  "small table": {
+   "right_calls": [
+    0.3808,
+    0.2941,
+    0.2665,
+    0.2514,
+    0.2427,
+    0.2371,
+    0.2331,
+    0.2303,
+    0.2276,
+    0.2257,
+    0.2238,
+    0.2227,
+    0.2194,
+    0.2088,
+    0.1963,
+    0.1847,
+    0.1744,
+    0.1653,
+    0.1571,
+    0.1498
+   ],
+   "leavers_found": [
+    0.0999,
+    0.1541,
+    0.2095,
+    0.2634,
+    0.3178,
+    0.3725,
+    0.4273,
+    0.4823,
+    0.5364,
+    0.5909,
+    0.6447,
+    0.6997,
+    0.7467,
+    0.7646,
+    0.77,
+    0.7726,
+    0.7752,
+    0.7779,
+    0.7806,
+    0.7833
+   ]
+  },
+  "model": {
+   "right_calls": [
+    0.6107,
+    0.5262,
+    0.4723,
+    0.43,
+    0.3954,
+    0.3636,
+    0.3363,
+    0.3119,
+    0.29,
+    0.2705,
+    0.2532,
+    0.2377,
+    0.2236,
+    0.2111,
+    0.1998,
+    0.1905,
+    0.182,
+    0.1738,
+    0.1662,
+    0.1592
+   ],
+   "leavers_found": [
+    0.1597,
+    0.2756,
+    0.3712,
+    0.4506,
+    0.5175,
+    0.571,
+    0.6161,
+    0.6529,
+    0.683,
+    0.7079,
+    0.7286,
+    0.7464,
+    0.7605,
+    0.7731,
+    0.7842,
+    0.7972,
+    0.8092,
+    0.8183,
+    0.826,
+    0.833
+   ]
+  }
+ },
+ "made_up_customers": [
+  {
+   "id": "C-178",
+   "chance": 0.7094,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 1,
+   "days_until_end": 19,
+   "listening_days_30": 1,
+   "listening_days_30_before": 0,
+   "why": [
+    "cancelled",
+    "listens little or less"
+   ]
+  },
+  {
+   "id": "C-200",
+   "chance": 0.6756,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 1,
+   "days_until_end": 23,
+   "listening_days_30": 6,
+   "listening_days_30_before": 1,
+   "why": [
+    "cancelled",
+    "listens little or less"
+   ]
+  },
+  {
+   "id": "C-003",
+   "chance": 0.6059,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 1,
+   "days_until_end": 9,
+   "listening_days_30": 7,
+   "listening_days_30_before": 4,
+   "why": [
+    "cancelled",
+    "listens little or less"
+   ]
+  },
+  {
+   "id": "C-179",
+   "chance": 0.5142,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 1,
+   "days_until_end": 5,
+   "listening_days_30": 2,
+   "listening_days_30_before": 12,
+   "why": [
+    "cancelled",
+    "listens little or less"
+   ]
+  },
+  {
+   "id": "C-082",
+   "chance": 0.4517,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 1,
+   "days_until_end": 18,
+   "listening_days_30": 13,
+   "listening_days_30_before": 9,
+   "why": [
+    "cancelled"
+   ]
+  },
+  {
+   "id": "C-102",
+   "chance": 0.4161,
+   "price": 149,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 12,
+   "listening_days_30": 9,
+   "listening_days_30_before": 18,
+   "why": [
+    "pays by hand",
+    "short time as customer"
+   ]
+  },
+  {
+   "id": "C-032",
+   "chance": 0.3868,
+   "price": 149,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 10,
+   "listening_days_30": 1,
+   "listening_days_30_before": 0,
+   "why": [
+    "pays by hand",
+    "listens little or less"
+   ]
+  },
+  {
+   "id": "C-137",
+   "chance": 0.3678,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 1,
+   "days_until_end": 27,
+   "listening_days_30": 25,
+   "listening_days_30_before": 21,
+   "why": [
+    "cancelled"
+   ]
+  },
+  {
+   "id": "C-066",
+   "chance": 0.3537,
+   "price": 99,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 11,
+   "listening_days_30": 8,
+   "listening_days_30_before": 4,
+   "why": [
+    "pays by hand",
+    "short time as customer"
+   ]
+  },
+  {
+   "id": "C-092",
+   "chance": 0.2958,
+   "price": 99,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 24,
+   "listening_days_30": 5,
+   "listening_days_30_before": 3,
+   "why": [
+    "pays by hand",
+    "short time as customer"
+   ]
+  },
+  {
+   "id": "C-096",
+   "chance": 0.2913,
+   "price": 99,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 13,
+   "listening_days_30": 0,
+   "listening_days_30_before": 0,
+   "why": [
+    "pays by hand",
+    "listens little or less"
+   ]
+  },
+  {
+   "id": "C-128",
+   "chance": 0.2893,
+   "price": 99,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 22,
+   "listening_days_30": 9,
+   "listening_days_30_before": 8,
+   "why": [
+    "pays by hand",
+    "short time as customer"
+   ]
+  },
+  {
+   "id": "C-169",
+   "chance": 0.2194,
+   "price": 99,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 12,
+   "listening_days_30": 1,
+   "listening_days_30_before": 0,
+   "why": [
+    "pays by hand",
+    "listens little or less"
+   ]
+  },
+  {
+   "id": "C-176",
+   "chance": 0.2131,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 1,
+   "days_until_end": 6,
+   "listening_days_30": 27,
+   "listening_days_30_before": 30,
+   "why": [
+    "cancelled"
+   ]
+  },
+  {
+   "id": "C-104",
+   "chance": 0.2057,
+   "price": 149,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 27,
+   "listening_days_30": 15,
+   "listening_days_30_before": 7,
+   "why": [
+    "pays by hand",
+    "short time as customer"
+   ]
+  },
+  {
+   "id": "C-026",
+   "chance": 0.1882,
+   "price": 99,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 16,
+   "listening_days_30": 10,
+   "listening_days_30_before": 11,
+   "why": [
+    "pays by hand",
+    "short time as customer"
+   ]
+  },
+  {
+   "id": "C-004",
+   "chance": 0.1773,
+   "price": 149,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 25,
+   "listening_days_30": 12,
+   "listening_days_30_before": 17,
+   "why": [
+    "pays by hand",
+    "came back late before"
+   ]
+  },
+  {
+   "id": "C-194",
+   "chance": 0.1494,
+   "price": 149,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 13,
+   "listening_days_30": 7,
+   "listening_days_30_before": 6,
+   "why": [
+    "pays by hand",
+    "came back late before"
+   ]
+  },
+  {
+   "id": "C-054",
+   "chance": 0.1221,
+   "price": 149,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 26,
+   "listening_days_30": 22,
+   "listening_days_30_before": 22,
+   "why": [
+    "pays by hand",
+    "short time as customer"
+   ]
+  },
+  {
+   "id": "C-141",
+   "chance": 0.1185,
+   "price": 149,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 10,
+   "listening_days_30": 15,
+   "listening_days_30_before": 12,
+   "why": [
+    "pays by hand",
+    "short time as customer"
+   ]
+  },
+  {
+   "id": "C-039",
+   "chance": 0.1122,
+   "price": 99,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 3,
+   "listening_days_30": 13,
+   "listening_days_30_before": 13,
+   "why": [
+    "pays by hand",
+    "short time as customer"
+   ]
+  },
+  {
+   "id": "C-107",
+   "chance": 0.1113,
+   "price": 149,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 23,
+   "listening_days_30": 24,
+   "listening_days_30_before": 22,
+   "why": [
+    "pays by hand",
+    "short time as customer"
+   ]
+  },
+  {
+   "id": "C-138",
+   "chance": 0.1095,
+   "price": 149,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 15,
+   "listening_days_30": 4,
+   "listening_days_30_before": 12,
+   "why": [
+    "pays by hand",
+    "listens little or less"
+   ]
+  },
+  {
+   "id": "C-090",
+   "chance": 0.0914,
+   "price": 149,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 28,
+   "listening_days_30": 24,
+   "listening_days_30_before": 30,
+   "why": [
+    "pays by hand",
+    "short time as customer"
+   ]
+  },
+  {
+   "id": "C-191",
+   "chance": 0.0875,
+   "price": 149,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 23,
+   "listening_days_30": 17,
+   "listening_days_30_before": 19,
+   "why": [
+    "pays by hand",
+    "short time as customer"
+   ]
+  },
+  {
+   "id": "C-027",
+   "chance": 0.0818,
+   "price": 99,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 8,
+   "listening_days_30": 16,
+   "listening_days_30_before": 16,
+   "why": [
+    "pays by hand",
+    "short time as customer"
+   ]
+  },
+  {
+   "id": "C-198",
+   "chance": 0.076,
+   "price": 149,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 5,
+   "listening_days_30": 28,
+   "listening_days_30_before": 30,
+   "why": [
+    "pays by hand",
+    "short time as customer"
+   ]
+  },
+  {
+   "id": "C-130",
+   "chance": 0.0758,
+   "price": 149,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 14,
+   "listening_days_30": 18,
+   "listening_days_30_before": 22,
+   "why": [
+    "pays by hand",
+    "short time as customer"
+   ]
+  },
+  {
+   "id": "C-077",
+   "chance": 0.0743,
+   "price": 149,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 20,
+   "listening_days_30": 18,
+   "listening_days_30_before": 22,
+   "why": [
+    "pays by hand",
+    "came back late before"
+   ]
+  },
+  {
+   "id": "C-099",
+   "chance": 0.0701,
+   "price": 149,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 21,
+   "listening_days_30": 18,
+   "listening_days_30_before": 20,
+   "why": [
+    "pays by hand"
+   ]
+  },
+  {
+   "id": "C-007",
+   "chance": 0.0604,
+   "price": 99,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 8,
+   "listening_days_30": 21,
+   "listening_days_30_before": 29,
+   "why": [
+    "pays by hand",
+    "short time as customer"
+   ]
+  },
+  {
+   "id": "C-084",
+   "chance": 0.0604,
+   "price": 99,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 22,
+   "listening_days_30": 20,
+   "listening_days_30_before": 30,
+   "why": [
+    "pays by hand"
+   ]
+  },
+  {
+   "id": "C-093",
+   "chance": 0.0555,
+   "price": 149,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 13,
+   "listening_days_30": 25,
+   "listening_days_30_before": 17,
+   "why": [
+    "pays by hand"
+   ]
+  },
+  {
+   "id": "C-161",
+   "chance": 0.0481,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 27,
+   "listening_days_30": 0,
+   "listening_days_30_before": 0,
+   "why": [
+    "listens little or less"
+   ]
+  },
+  {
+   "id": "C-134",
+   "chance": 0.0442,
+   "price": 149,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 16,
+   "listening_days_30": 23,
+   "listening_days_30_before": 28,
+   "why": [
+    "pays by hand"
+   ]
+  },
+  {
+   "id": "C-126",
+   "chance": 0.0295,
+   "price": 149,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 14,
+   "listening_days_30": 28,
+   "listening_days_30_before": 30,
+   "why": [
+    "pays by hand"
+   ]
+  },
+  {
+   "id": "C-081",
+   "chance": 0.027,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 22,
+   "listening_days_30": 0,
+   "listening_days_30_before": 0,
+   "why": []
+  },
+  {
+   "id": "C-021",
+   "chance": 0.0263,
+   "price": 99,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 20,
+   "listening_days_30": 30,
+   "listening_days_30_before": 30,
+   "why": [
+    "pays by hand"
+   ]
+  },
+  {
+   "id": "C-038",
+   "chance": 0.0256,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 24,
+   "listening_days_30": 1,
+   "listening_days_30_before": 13,
+   "why": []
+  },
+  {
+   "id": "C-023",
+   "chance": 0.0234,
+   "price": 99,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 15,
+   "listening_days_30": 30,
+   "listening_days_30_before": 27,
+   "why": [
+    "pays by hand"
+   ]
+  },
+  {
+   "id": "C-067",
+   "chance": 0.0213,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 27,
+   "listening_days_30": 1,
+   "listening_days_30_before": 0,
+   "why": []
+  },
+  {
+   "id": "C-195",
+   "chance": 0.0212,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 25,
+   "listening_days_30": 16,
+   "listening_days_30_before": 21,
+   "why": []
+  },
+  {
+   "id": "C-135",
+   "chance": 0.0211,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 27,
+   "listening_days_30": 2,
+   "listening_days_30_before": 0,
+   "why": []
+  },
+  {
+   "id": "C-171",
+   "chance": 0.0204,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 11,
+   "listening_days_30": 0,
+   "listening_days_30_before": 2,
+   "why": []
+  },
+  {
+   "id": "C-012",
+   "chance": 0.0187,
+   "price": 149,
+   "automatic": 0,
+   "cancelled": 0,
+   "days_until_end": 3,
+   "listening_days_30": 29,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-114",
+   "chance": 0.0177,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 28,
+   "listening_days_30": 7,
+   "listening_days_30_before": 18,
+   "why": []
+  },
+  {
+   "id": "C-167",
+   "chance": 0.0176,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 25,
+   "listening_days_30": 4,
+   "listening_days_30_before": 3,
+   "why": []
+  },
+  {
+   "id": "C-075",
+   "chance": 0.0172,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 27,
+   "listening_days_30": 5,
+   "listening_days_30_before": 2,
+   "why": []
+  },
+  {
+   "id": "C-097",
+   "chance": 0.0172,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 21,
+   "listening_days_30": 4,
+   "listening_days_30_before": 11,
+   "why": []
+  },
+  {
+   "id": "C-119",
+   "chance": 0.0164,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 12,
+   "listening_days_30": 0,
+   "listening_days_30_before": 1,
+   "why": []
+  },
+  {
+   "id": "C-083",
+   "chance": 0.0163,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 19,
+   "listening_days_30": 3,
+   "listening_days_30_before": 10,
+   "why": []
+  },
+  {
+   "id": "C-139",
+   "chance": 0.0159,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 27,
+   "listening_days_30": 10,
+   "listening_days_30_before": 8,
+   "why": []
+  },
+  {
+   "id": "C-150",
+   "chance": 0.0158,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 28,
+   "listening_days_30": 19,
+   "listening_days_30_before": 26,
+   "why": []
+  },
+  {
+   "id": "C-052",
+   "chance": 0.0153,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 27,
+   "listening_days_30": 15,
+   "listening_days_30_before": 18,
+   "why": []
+  },
+  {
+   "id": "C-076",
+   "chance": 0.0153,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 22,
+   "listening_days_30": 4,
+   "listening_days_30_before": 10,
+   "why": []
+  },
+  {
+   "id": "C-105",
+   "chance": 0.0153,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 20,
+   "listening_days_30": 4,
+   "listening_days_30_before": 6,
+   "why": []
+  },
+  {
+   "id": "C-043",
+   "chance": 0.0151,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 18,
+   "listening_days_30": 6,
+   "listening_days_30_before": 2,
+   "why": []
+  },
+  {
+   "id": "C-120",
+   "chance": 0.0147,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 20,
+   "listening_days_30": 9,
+   "listening_days_30_before": 3,
+   "why": []
+  },
+  {
+   "id": "C-155",
+   "chance": 0.0147,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 26,
+   "listening_days_30": 17,
+   "listening_days_30_before": 14,
+   "why": []
+  },
+  {
+   "id": "C-156",
+   "chance": 0.0144,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 28,
+   "listening_days_30": 15,
+   "listening_days_30_before": 7,
+   "why": []
+  },
+  {
+   "id": "C-029",
+   "chance": 0.0143,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 25,
+   "listening_days_30": 9,
+   "listening_days_30_before": 5,
+   "why": []
+  },
+  {
+   "id": "C-187",
+   "chance": 0.0142,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 20,
+   "listening_days_30": 5,
+   "listening_days_30_before": 1,
+   "why": []
+  },
+  {
+   "id": "C-199",
+   "chance": 0.0142,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 24,
+   "listening_days_30": 25,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-079",
+   "chance": 0.0139,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 23,
+   "listening_days_30": 16,
+   "listening_days_30_before": 28,
+   "why": []
+  },
+  {
+   "id": "C-046",
+   "chance": 0.0138,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 13,
+   "listening_days_30": 2,
+   "listening_days_30_before": 14,
+   "why": []
+  },
+  {
+   "id": "C-183",
+   "chance": 0.0134,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 28,
+   "listening_days_30": 27,
+   "listening_days_30_before": 20,
+   "why": []
+  },
+  {
+   "id": "C-013",
+   "chance": 0.0133,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 22,
+   "listening_days_30": 9,
+   "listening_days_30_before": 16,
+   "why": []
+  },
+  {
+   "id": "C-143",
+   "chance": 0.0132,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 20,
+   "listening_days_30": 23,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-008",
+   "chance": 0.013,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 23,
+   "listening_days_30": 16,
+   "listening_days_30_before": 14,
+   "why": []
+  },
+  {
+   "id": "C-028",
+   "chance": 0.0128,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 23,
+   "listening_days_30": 21,
+   "listening_days_30_before": 29,
+   "why": []
+  },
+  {
+   "id": "C-142",
+   "chance": 0.0128,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 26,
+   "listening_days_30": 13,
+   "listening_days_30_before": 10,
+   "why": []
+  },
+  {
+   "id": "C-016",
+   "chance": 0.0127,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 24,
+   "listening_days_30": 24,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-025",
+   "chance": 0.0127,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 28,
+   "listening_days_30": 23,
+   "listening_days_30_before": 19,
+   "why": []
+  },
+  {
+   "id": "C-110",
+   "chance": 0.0127,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 13,
+   "listening_days_30": 2,
+   "listening_days_30_before": 0,
+   "why": []
+  },
+  {
+   "id": "C-002",
+   "chance": 0.0123,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 18,
+   "listening_days_30": 4,
+   "listening_days_30_before": 0,
+   "why": []
+  },
+  {
+   "id": "C-072",
+   "chance": 0.0123,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 21,
+   "listening_days_30": 20,
+   "listening_days_30_before": 27,
+   "why": []
+  },
+  {
+   "id": "C-033",
+   "chance": 0.0122,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 26,
+   "listening_days_30": 15,
+   "listening_days_30_before": 14,
+   "why": []
+  },
+  {
+   "id": "C-035",
+   "chance": 0.0121,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 28,
+   "listening_days_30": 25,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-154",
+   "chance": 0.0121,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 26,
+   "listening_days_30": 12,
+   "listening_days_30_before": 6,
+   "why": []
+  },
+  {
+   "id": "C-060",
+   "chance": 0.0118,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 19,
+   "listening_days_30": 9,
+   "listening_days_30_before": 20,
+   "why": []
+  },
+  {
+   "id": "C-086",
+   "chance": 0.0115,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 24,
+   "listening_days_30": 25,
+   "listening_days_30_before": 25,
+   "why": []
+  },
+  {
+   "id": "C-103",
+   "chance": 0.0115,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 22,
+   "listening_days_30": 19,
+   "listening_days_30_before": 26,
+   "why": []
+  },
+  {
+   "id": "C-131",
+   "chance": 0.0114,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 18,
+   "listening_days_30": 2,
+   "listening_days_30_before": 4,
+   "why": []
+  },
+  {
+   "id": "C-006",
+   "chance": 0.0109,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 25,
+   "listening_days_30": 26,
+   "listening_days_30_before": 25,
+   "why": []
+  },
+  {
+   "id": "C-112",
+   "chance": 0.0109,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 21,
+   "listening_days_30": 24,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-177",
+   "chance": 0.0109,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 17,
+   "listening_days_30": 11,
+   "listening_days_30_before": 14,
+   "why": []
+  },
+  {
+   "id": "C-031",
+   "chance": 0.0107,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 18,
+   "listening_days_30": 8,
+   "listening_days_30_before": 14,
+   "why": []
+  },
+  {
+   "id": "C-074",
+   "chance": 0.0104,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 22,
+   "listening_days_30": 13,
+   "listening_days_30_before": 11,
+   "why": []
+  },
+  {
+   "id": "C-061",
+   "chance": 0.0102,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 19,
+   "listening_days_30": 17,
+   "listening_days_30_before": 23,
+   "why": []
+  },
+  {
+   "id": "C-091",
+   "chance": 0.0101,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 20,
+   "listening_days_30": 13,
+   "listening_days_30_before": 12,
+   "why": []
+  },
+  {
+   "id": "C-117",
+   "chance": 0.0101,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 15,
+   "listening_days_30": 4,
+   "listening_days_30_before": 13,
+   "why": []
+  },
+  {
+   "id": "C-148",
+   "chance": 0.01,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 13,
+   "listening_days_30": 17,
+   "listening_days_30_before": 25,
+   "why": []
+  },
+  {
+   "id": "C-197",
+   "chance": 0.01,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 17,
+   "listening_days_30": 3,
+   "listening_days_30_before": 10,
+   "why": []
+  },
+  {
+   "id": "C-022",
+   "chance": 0.0099,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 18,
+   "listening_days_30": 10,
+   "listening_days_30_before": 3,
+   "why": []
+  },
+  {
+   "id": "C-136",
+   "chance": 0.0099,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 15,
+   "listening_days_30": 17,
+   "listening_days_30_before": 28,
+   "why": []
+  },
+  {
+   "id": "C-190",
+   "chance": 0.0099,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 18,
+   "listening_days_30": 4,
+   "listening_days_30_before": 10,
+   "why": []
+  },
+  {
+   "id": "C-151",
+   "chance": 0.0098,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 17,
+   "listening_days_30": 1,
+   "listening_days_30_before": 2,
+   "why": []
+  },
+  {
+   "id": "C-001",
+   "chance": 0.0097,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 16,
+   "listening_days_30": 15,
+   "listening_days_30_before": 20,
+   "why": []
+  },
+  {
+   "id": "C-019",
+   "chance": 0.0091,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 16,
+   "listening_days_30": 18,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-037",
+   "chance": 0.0089,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 13,
+   "listening_days_30": 19,
+   "listening_days_30_before": 29,
+   "why": []
+  },
+  {
+   "id": "C-100",
+   "chance": 0.0088,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 14,
+   "listening_days_30": 14,
+   "listening_days_30_before": 26,
+   "why": []
+  },
+  {
+   "id": "C-196",
+   "chance": 0.0088,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 18,
+   "listening_days_30": 14,
+   "listening_days_30_before": 6,
+   "why": []
+  },
+  {
+   "id": "C-116",
+   "chance": 0.0086,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 19,
+   "listening_days_30": 26,
+   "listening_days_30_before": 28,
+   "why": []
+  },
+  {
+   "id": "C-036",
+   "chance": 0.0084,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 13,
+   "listening_days_30": 15,
+   "listening_days_30_before": 22,
+   "why": []
+  },
+  {
+   "id": "C-051",
+   "chance": 0.0081,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 16,
+   "listening_days_30": 11,
+   "listening_days_30_before": 18,
+   "why": []
+  },
+  {
+   "id": "C-094",
+   "chance": 0.0081,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 17,
+   "listening_days_30": 24,
+   "listening_days_30_before": 18,
+   "why": []
+  },
+  {
+   "id": "C-157",
+   "chance": 0.0081,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 12,
+   "listening_days_30": 14,
+   "listening_days_30_before": 21,
+   "why": []
+  },
+  {
+   "id": "C-163",
+   "chance": 0.0081,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 19,
+   "listening_days_30": 29,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-063",
+   "chance": 0.008,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 15,
+   "listening_days_30": 14,
+   "listening_days_30_before": 13,
+   "why": []
+  },
+  {
+   "id": "C-109",
+   "chance": 0.008,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 10,
+   "listening_days_30": 12,
+   "listening_days_30_before": 23,
+   "why": []
+  },
+  {
+   "id": "C-064",
+   "chance": 0.0076,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 15,
+   "listening_days_30": 11,
+   "listening_days_30_before": 8,
+   "why": []
+  },
+  {
+   "id": "C-065",
+   "chance": 0.0076,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 18,
+   "listening_days_30": 24,
+   "listening_days_30_before": 19,
+   "why": []
+  },
+  {
+   "id": "C-101",
+   "chance": 0.0076,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 17,
+   "listening_days_30": 26,
+   "listening_days_30_before": 24,
+   "why": []
+  },
+  {
+   "id": "C-152",
+   "chance": 0.0074,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 16,
+   "listening_days_30": 18,
+   "listening_days_30_before": 14,
+   "why": []
+  },
+  {
+   "id": "C-166",
+   "chance": 0.0074,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 10,
+   "listening_days_30": 3,
+   "listening_days_30_before": 10,
+   "why": []
+  },
+  {
+   "id": "C-158",
+   "chance": 0.0072,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 16,
+   "listening_days_30": 25,
+   "listening_days_30_before": 27,
+   "why": []
+  },
+  {
+   "id": "C-164",
+   "chance": 0.0072,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 17,
+   "listening_days_30": 29,
+   "listening_days_30_before": 22,
+   "why": []
+  },
+  {
+   "id": "C-057",
+   "chance": 0.007,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 11,
+   "listening_days_30": 5,
+   "listening_days_30_before": 16,
+   "why": []
+  },
+  {
+   "id": "C-168",
+   "chance": 0.007,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 12,
+   "listening_days_30": 7,
+   "listening_days_30_before": 15,
+   "why": []
+  },
+  {
+   "id": "C-111",
+   "chance": 0.0069,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 9,
+   "listening_days_30": 14,
+   "listening_days_30_before": 26,
+   "why": []
+  },
+  {
+   "id": "C-034",
+   "chance": 0.0067,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 16,
+   "listening_days_30": 22,
+   "listening_days_30_before": 15,
+   "why": []
+  },
+  {
+   "id": "C-172",
+   "chance": 0.0064,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 4,
+   "listening_days_30": 0,
+   "listening_days_30_before": 0,
+   "why": []
+  },
+  {
+   "id": "C-005",
+   "chance": 0.0063,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 14,
+   "listening_days_30": 28,
+   "listening_days_30_before": 25,
+   "why": []
+  },
+  {
+   "id": "C-040",
+   "chance": 0.0058,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 22,
+   "listening_days_30": 8,
+   "listening_days_30_before": 18,
+   "why": []
+  },
+  {
+   "id": "C-175",
+   "chance": 0.0058,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 8,
+   "listening_days_30": 28,
+   "listening_days_30_before": 28,
+   "why": []
+  },
+  {
+   "id": "C-185",
+   "chance": 0.0056,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 7,
+   "listening_days_30": 16,
+   "listening_days_30_before": 25,
+   "why": []
+  },
+  {
+   "id": "C-145",
+   "chance": 0.0054,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 11,
+   "listening_days_30": 18,
+   "listening_days_30_before": 14,
+   "why": []
+  },
+  {
+   "id": "C-015",
+   "chance": 0.005,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 12,
+   "listening_days_30": 28,
+   "listening_days_30_before": 27,
+   "why": []
+  },
+  {
+   "id": "C-122",
+   "chance": 0.005,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 7,
+   "listening_days_30": 22,
+   "listening_days_30_before": 25,
+   "why": []
+  },
+  {
+   "id": "C-085",
+   "chance": 0.0049,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 21,
+   "listening_days_30": 20,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-041",
+   "chance": 0.0048,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 25,
+   "listening_days_30": 2,
+   "listening_days_30_before": 4,
+   "why": []
+  },
+  {
+   "id": "C-068",
+   "chance": 0.0048,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 7,
+   "listening_days_30": 25,
+   "listening_days_30_before": 22,
+   "why": []
+  },
+  {
+   "id": "C-115",
+   "chance": 0.0046,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 7,
+   "listening_days_30": 8,
+   "listening_days_30_before": 12,
+   "why": []
+  },
+  {
+   "id": "C-146",
+   "chance": 0.0046,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 19,
+   "listening_days_30": 3,
+   "listening_days_30_before": 4,
+   "why": []
+  },
+  {
+   "id": "C-080",
+   "chance": 0.0044,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 25,
+   "listening_days_30": 9,
+   "listening_days_30_before": 11,
+   "why": []
+  },
+  {
+   "id": "C-121",
+   "chance": 0.0042,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 8,
+   "listening_days_30": 23,
+   "listening_days_30_before": 28,
+   "why": []
+  },
+  {
+   "id": "C-078",
+   "chance": 0.0041,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 7,
+   "listening_days_30": 16,
+   "listening_days_30_before": 8,
+   "why": []
+  },
+  {
+   "id": "C-106",
+   "chance": 0.0041,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 9,
+   "listening_days_30": 22,
+   "listening_days_30_before": 16,
+   "why": []
+  },
+  {
+   "id": "C-118",
+   "chance": 0.0041,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 11,
+   "listening_days_30": 29,
+   "listening_days_30_before": 21,
+   "why": []
+  },
+  {
+   "id": "C-173",
+   "chance": 0.0041,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 8,
+   "listening_days_30": 29,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-010",
+   "chance": 0.0039,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 20,
+   "listening_days_30": 4,
+   "listening_days_30_before": 12,
+   "why": []
+  },
+  {
+   "id": "C-058",
+   "chance": 0.0038,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 24,
+   "listening_days_30": 17,
+   "listening_days_30_before": 15,
+   "why": []
+  },
+  {
+   "id": "C-108",
+   "chance": 0.0038,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 7,
+   "listening_days_30": 24,
+   "listening_days_30_before": 17,
+   "why": []
+  },
+  {
+   "id": "C-149",
+   "chance": 0.0038,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 6,
+   "listening_days_30": 26,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-047",
+   "chance": 0.0037,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 7,
+   "listening_days_30": 28,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-087",
+   "chance": 0.0036,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 7,
+   "listening_days_30": 16,
+   "listening_days_30_before": 9,
+   "why": []
+  },
+  {
+   "id": "C-180",
+   "chance": 0.0036,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 4,
+   "listening_days_30": 13,
+   "listening_days_30_before": 15,
+   "why": []
+  },
+  {
+   "id": "C-133",
+   "chance": 0.0034,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 18,
+   "listening_days_30": 9,
+   "listening_days_30_before": 1,
+   "why": []
+  },
+  {
+   "id": "C-056",
+   "chance": 0.0033,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 22,
+   "listening_days_30": 21,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-049",
+   "chance": 0.0032,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 21,
+   "listening_days_30": 23,
+   "listening_days_30_before": 28,
+   "why": []
+  },
+  {
+   "id": "C-030",
+   "chance": 0.0031,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 24,
+   "listening_days_30": 18,
+   "listening_days_30_before": 12,
+   "why": []
+  },
+  {
+   "id": "C-147",
+   "chance": 0.0031,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 15,
+   "listening_days_30": 1,
+   "listening_days_30_before": 7,
+   "why": []
+  },
+  {
+   "id": "C-160",
+   "chance": 0.0031,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 16,
+   "listening_days_30": 9,
+   "listening_days_30_before": 19,
+   "why": []
+  },
+  {
+   "id": "C-011",
+   "chance": 0.0029,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 9,
+   "listening_days_30": 0,
+   "listening_days_30_before": 0,
+   "why": []
+  },
+  {
+   "id": "C-132",
+   "chance": 0.0029,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 4,
+   "listening_days_30": 22,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-182",
+   "chance": 0.0029,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 18,
+   "listening_days_30": 20,
+   "listening_days_30_before": 24,
+   "why": []
+  },
+  {
+   "id": "C-184",
+   "chance": 0.0027,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 3,
+   "listening_days_30": 8,
+   "listening_days_30_before": 6,
+   "why": []
+  },
+  {
+   "id": "C-189",
+   "chance": 0.0027,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 16,
+   "listening_days_30": 21,
+   "listening_days_30_before": 16,
+   "why": []
+  },
+  {
+   "id": "C-129",
+   "chance": 0.0026,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 9,
+   "listening_days_30": 18,
+   "listening_days_30_before": 20,
+   "why": []
+  },
+  {
+   "id": "C-181",
+   "chance": 0.0026,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 5,
+   "listening_days_30": 1,
+   "listening_days_30_before": 5,
+   "why": []
+  },
+  {
+   "id": "C-042",
+   "chance": 0.0025,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 14,
+   "listening_days_30": 5,
+   "listening_days_30_before": 6,
+   "why": []
+  },
+  {
+   "id": "C-044",
+   "chance": 0.0025,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 20,
+   "listening_days_30": 29,
+   "listening_days_30_before": 22,
+   "why": []
+  },
+  {
+   "id": "C-159",
+   "chance": 0.0025,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 16,
+   "listening_days_30": 24,
+   "listening_days_30_before": 22,
+   "why": []
+  },
+  {
+   "id": "C-014",
+   "chance": 0.0024,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 3,
+   "listening_days_30": 6,
+   "listening_days_30_before": 5,
+   "why": []
+  },
+  {
+   "id": "C-089",
+   "chance": 0.0024,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 15,
+   "listening_days_30": 14,
+   "listening_days_30_before": 13,
+   "why": []
+  },
+  {
+   "id": "C-113",
+   "chance": 0.0024,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 4,
+   "listening_days_30": 15,
+   "listening_days_30_before": 22,
+   "why": []
+  },
+  {
+   "id": "C-193",
+   "chance": 0.0023,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 9,
+   "listening_days_30": 19,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-009",
+   "chance": 0.0022,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 21,
+   "listening_days_30": 21,
+   "listening_days_30_before": 25,
+   "why": []
+  },
+  {
+   "id": "C-018",
+   "chance": 0.0022,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 19,
+   "listening_days_30": 22,
+   "listening_days_30_before": 24,
+   "why": []
+  },
+  {
+   "id": "C-045",
+   "chance": 0.0021,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 10,
+   "listening_days_30": 0,
+   "listening_days_30_before": 3,
+   "why": []
+  },
+  {
+   "id": "C-062",
+   "chance": 0.0021,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 5,
+   "listening_days_30": 28,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-069",
+   "chance": 0.002,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 12,
+   "listening_days_30": 1,
+   "listening_days_30_before": 5,
+   "why": []
+  },
+  {
+   "id": "C-070",
+   "chance": 0.002,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 4,
+   "listening_days_30": 22,
+   "listening_days_30_before": 18,
+   "why": []
+  },
+  {
+   "id": "C-095",
+   "chance": 0.002,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 22,
+   "listening_days_30": 29,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-165",
+   "chance": 0.002,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 5,
+   "listening_days_30": 23,
+   "listening_days_30_before": 26,
+   "why": []
+  },
+  {
+   "id": "C-059",
+   "chance": 0.0018,
+   "price": 149,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 3,
+   "listening_days_30": 24,
+   "listening_days_30_before": 19,
+   "why": []
+  },
+  {
+   "id": "C-073",
+   "chance": 0.0018,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 10,
+   "listening_days_30": 25,
+   "listening_days_30_before": 28,
+   "why": []
+  },
+  {
+   "id": "C-098",
+   "chance": 0.0018,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 12,
+   "listening_days_30": 16,
+   "listening_days_30_before": 11,
+   "why": []
+  },
+  {
+   "id": "C-140",
+   "chance": 0.0018,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 14,
+   "listening_days_30": 17,
+   "listening_days_30_before": 15,
+   "why": []
+  },
+  {
+   "id": "C-153",
+   "chance": 0.0017,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 15,
+   "listening_days_30": 23,
+   "listening_days_30_before": 29,
+   "why": []
+  },
+  {
+   "id": "C-188",
+   "chance": 0.0016,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 6,
+   "listening_days_30": 20,
+   "listening_days_30_before": 29,
+   "why": []
+  },
+  {
+   "id": "C-162",
+   "chance": 0.0015,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 10,
+   "listening_days_30": 29,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-053",
+   "chance": 0.0014,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 8,
+   "listening_days_30": 28,
+   "listening_days_30_before": 26,
+   "why": []
+  },
+  {
+   "id": "C-071",
+   "chance": 0.0014,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 9,
+   "listening_days_30": 30,
+   "listening_days_30_before": 26,
+   "why": []
+  },
+  {
+   "id": "C-048",
+   "chance": 0.0012,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 8,
+   "listening_days_30": 6,
+   "listening_days_30_before": 4,
+   "why": []
+  },
+  {
+   "id": "C-127",
+   "chance": 0.0012,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 6,
+   "listening_days_30": 29,
+   "listening_days_30_before": 21,
+   "why": []
+  },
+  {
+   "id": "C-020",
+   "chance": 0.0011,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 8,
+   "listening_days_30": 13,
+   "listening_days_30_before": 12,
+   "why": []
+  },
+  {
+   "id": "C-170",
+   "chance": 0.0011,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 8,
+   "listening_days_30": 17,
+   "listening_days_30_before": 12,
+   "why": []
+  },
+  {
+   "id": "C-050",
+   "chance": 0.0009,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 4,
+   "listening_days_30": 0,
+   "listening_days_30_before": 0,
+   "why": []
+  },
+  {
+   "id": "C-088",
+   "chance": 0.0009,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 4,
+   "listening_days_30": 25,
+   "listening_days_30_before": 20,
+   "why": []
+  },
+  {
+   "id": "C-125",
+   "chance": 0.0009,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 7,
+   "listening_days_30": 23,
+   "listening_days_30_before": 17,
+   "why": []
+  },
+  {
+   "id": "C-017",
+   "chance": 0.0008,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 4,
+   "listening_days_30": 21,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-124",
+   "chance": 0.0008,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 5,
+   "listening_days_30": 23,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-144",
+   "chance": 0.0008,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 7,
+   "listening_days_30": 25,
+   "listening_days_30_before": 27,
+   "why": []
+  },
+  {
+   "id": "C-174",
+   "chance": 0.0008,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 4,
+   "listening_days_30": 11,
+   "listening_days_30_before": 14,
+   "why": []
+  },
+  {
+   "id": "C-186",
+   "chance": 0.0008,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 5,
+   "listening_days_30": 23,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-192",
+   "chance": 0.0008,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 5,
+   "listening_days_30": 11,
+   "listening_days_30_before": 4,
+   "why": []
+  },
+  {
+   "id": "C-123",
+   "chance": 0.0007,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 5,
+   "listening_days_30": 30,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-055",
+   "chance": 0.0005,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 4,
+   "listening_days_30": 28,
+   "listening_days_30_before": 30,
+   "why": []
+  },
+  {
+   "id": "C-024",
+   "chance": 0.0004,
+   "price": 99,
+   "automatic": 1,
+   "cancelled": 0,
+   "days_until_end": 3,
+   "listening_days_30": 26,
+   "listening_days_30_before": 30,
+   "why": []
+  }
+ ]
+}
