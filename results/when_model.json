@@ -1,0 +1,234 @@
+{
+  "exam_month": "2016-09",
+  "train_rows": 6217847,
+  "after_days": {
+    "30": {
+      "same for everyone": {
+        "customers": 819500,
+        "left": 0.0451,
+        "expected": 0.0524,
+        "log_loss": 0.1845,
+        "roc_auc": 0.5,
+        "right_calls": 0.0441,
+        "leavers_found": 0.0489
+      },
+      "small table": {
+        "customers": 819500,
+        "left": 0.0451,
+        "expected": 0.0494,
+        "log_loss": 0.1418,
+        "roc_auc": 0.7999,
+        "right_calls": 0.2596,
+        "leavers_found": 0.2875
+      },
+      "first period repeated": {
+        "customers": 819500,
+        "left": 0.0451,
+        "expected": 0.0549,
+        "log_loss": 0.1533,
+        "roc_auc": 0.8429,
+        "right_calls": 0.3306,
+        "leavers_found": 0.3662
+      },
+      "when model": {
+        "customers": 819500,
+        "left": 0.0451,
+        "expected": 0.0526,
+        "log_loss": 0.1478,
+        "roc_auc": 0.847,
+        "right_calls": 0.344,
+        "leavers_found": 0.381
+      }
+    },
+    "60": {
+      "same for everyone": {
+        "customers": 819500,
+        "left": 0.0701,
+        "expected": 0.0844,
+        "log_loss": 0.2553,
+        "roc_auc": 0.5,
+        "right_calls": 0.0687,
+        "leavers_found": 0.049
+      },
+      "small table": {
+        "customers": 819500,
+        "left": 0.0701,
+        "expected": 0.0803,
+        "log_loss": 0.2143,
+        "roc_auc": 0.7292,
+        "right_calls": 0.3123,
+        "leavers_found": 0.2228
+      },
+      "first period repeated": {
+        "customers": 819500,
+        "left": 0.0701,
+        "expected": 0.0905,
+        "log_loss": 0.2446,
+        "roc_auc": 0.7983,
+        "right_calls": 0.3858,
+        "leavers_found": 0.2752
+      },
+      "when model": {
+        "customers": 819500,
+        "left": 0.0701,
+        "expected": 0.0794,
+        "log_loss": 0.222,
+        "roc_auc": 0.8009,
+        "right_calls": 0.4016,
+        "leavers_found": 0.2865
+      }
+    },
+    "90": {
+      "same for everyone": {
+        "customers": 819500,
+        "left": 0.0902,
+        "expected": 0.1128,
+        "log_loss": 0.3056,
+        "roc_auc": 0.5,
+        "right_calls": 0.0881,
+        "leavers_found": 0.0489
+      },
+      "small table": {
+        "customers": 819500,
+        "left": 0.0902,
+        "expected": 0.1076,
+        "log_loss": 0.2624,
+        "roc_auc": 0.7057,
+        "right_calls": 0.3591,
+        "leavers_found": 0.1992
+      },
+      "first period repeated": {
+        "customers": 819500,
+        "left": 0.0902,
+        "expected": 0.1179,
+        "log_loss": 0.313,
+        "roc_auc": 0.7837,
+        "right_calls": 0.4334,
+        "leavers_found": 0.2403
+      },
+      "when model": {
+        "customers": 819500,
+        "left": 0.0902,
+        "expected": 0.1045,
+        "log_loss": 0.2775,
+        "roc_auc": 0.786,
+        "right_calls": 0.4461,
+        "leavers_found": 0.2474
+      }
+    },
+    "120": {
+      "same for everyone": {
+        "customers": 805428,
+        "left": 0.1133,
+        "expected": 0.1407,
+        "log_loss": 0.3567,
+        "roc_auc": 0.5,
+        "right_calls": 0.1127,
+        "leavers_found": 0.0497
+      },
+      "small table": {
+        "customers": 805428,
+        "left": 0.1133,
+        "expected": 0.1353,
+        "log_loss": 0.3147,
+        "roc_auc": 0.6794,
+        "right_calls": 0.4004,
+        "leavers_found": 0.1767
+      },
+      "first period repeated": {
+        "customers": 805428,
+        "left": 0.1133,
+        "expected": 0.1425,
+        "log_loss": 0.3876,
+        "roc_auc": 0.7628,
+        "right_calls": 0.4634,
+        "leavers_found": 0.2045
+      },
+      "when model": {
+        "customers": 805428,
+        "left": 0.1133,
+        "expected": 0.1277,
+        "log_loss": 0.3377,
+        "roc_auc": 0.7652,
+        "right_calls": 0.479,
+        "leavers_found": 0.2114
+      }
+    },
+    "150": {
+      "same for everyone": {
+        "customers": 805428,
+        "left": 0.136,
+        "expected": 0.162,
+        "log_loss": 0.4002,
+        "roc_auc": 0.5,
+        "right_calls": 0.1352,
+        "leavers_found": 0.0497
+      },
+      "small table": {
+        "customers": 805428,
+        "left": 0.136,
+        "expected": 0.1557,
+        "log_loss": 0.3611,
+        "roc_auc": 0.6567,
+        "right_calls": 0.4283,
+        "leavers_found": 0.1575
+      },
+      "first period repeated": {
+        "customers": 805428,
+        "left": 0.136,
+        "expected": 0.1624,
+        "log_loss": 0.4609,
+        "roc_auc": 0.7331,
+        "right_calls": 0.4882,
+        "leavers_found": 0.1795
+      },
+      "when model": {
+        "customers": 805428,
+        "left": 0.136,
+        "expected": 0.1446,
+        "log_loss": 0.3955,
+        "roc_auc": 0.7371,
+        "right_calls": 0.5061,
+        "leavers_found": 0.1861
+      }
+    },
+    "180": {
+      "same for everyone": {
+        "customers": 805428,
+        "left": 0.1552,
+        "expected": 0.1816,
+        "log_loss": 0.434,
+        "roc_auc": 0.5,
+        "right_calls": 0.1546,
+        "leavers_found": 0.0498
+      },
+      "small table": {
+        "customers": 805428,
+        "left": 0.1552,
+        "expected": 0.1746,
+        "log_loss": 0.3957,
+        "roc_auc": 0.6452,
+        "right_calls": 0.4554,
+        "leavers_found": 0.1467
+      },
+      "first period repeated": {
+        "customers": 805428,
+        "left": 0.1552,
+        "expected": 0.18,
+        "log_loss": 0.5203,
+        "roc_auc": 0.7137,
+        "right_calls": 0.5095,
+        "leavers_found": 0.1642
+      },
+      "when model": {
+        "customers": 805428,
+        "left": 0.1552,
+        "expected": 0.16,
+        "log_loss": 0.4407,
+        "roc_auc": 0.7192,
+        "right_calls": 0.5303,
+        "leavers_found": 0.1709
+      }
+    }
+  }
+}

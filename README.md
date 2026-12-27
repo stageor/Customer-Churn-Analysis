@@ -1,5 +1,7 @@
 # Customer Churn at Scale
 
+[![test](https://github.com/stageor/Customer-Churn-Analysis/actions/workflows/test.yml/badge.svg)](https://github.com/stageor/Customer-Churn-Analysis/actions/workflows/test.yml)
+
 Which customers of a music streaming service will leave next month, and whom should the company call first?
 
 This project works with real data from KKBox: 23 million payments, 410 million days of listening and 6.8 million customers. It turns 34 GB of raw files into 30 facts per customer with Spark, and predicts who will leave using only what was known before the month started.
@@ -32,6 +34,25 @@ Eight exam months, July 2016 to February 2017, with 750,000 to 875,000 paying cu
 - **Clean data can matter more than a better model.** In September 2016, removing the false leavers from training raised the right calls from 29.1% to 36.1% with the same model. In most other months the difference was small, and in January 2017 it was slightly worse.
 
 Free trials are not counted. In November 2016, 96% of the customers on a free 7-day trial left. Finding them is easy and makes any model look better than it is.
+
+## Second model: when will a customer leave?
+
+The first model looks one month ahead. The second one uses survival analysis to give the chance of leaving within 30, 60, 90, 120, 150 and 180 days. Customers who are still there when the data ends are not thrown away and not counted as leavers. The model only learns that they stayed at least that long.
+
+It was trained with everything known on 31 August 2016 and then followed 819,500 paying customers for 180 days. The answer is known for 805,428 of them, and 15.5% left.
+
+| Way, after 180 days | Expected to leave | Calls that reach a leaver | Leavers found | Log loss |
+|---|---|---|---|---|
+| Same chance for everyone | 18.2% | 15.5% | 5.0% | 0.4340 |
+| Small table with three facts | 17.5% | 45.5% | 14.7% | **0.3957** |
+| Risk of the first 30 days, repeated | 18.0% | 50.9% | 16.4% | 0.5203 |
+| **Survival model** | 16.0% | **53.0%** | **17.1%** | 0.4407 |
+
+- **It is good at the order.** Its call list is the best of the four, and it beats the simple idea "same risk every month" at all six points in time.
+- **Its percentages can't be trusted yet.** The small table has a better log loss. The survival model is too sure of itself: in the safest tenth it expected about 1% to leave, but 6% did. In the riskiest tenth it expected 65%, but 47% did. (Both numbers come from a smaller copy of the model, checked on 30% of the customers.)
+- **One improvement didn't last.** In a test on May 2016, leaving out facts that can only grow over time, such as the number of payments, raised the right calls after 90 days from 40.5% to 56.2%. In the exam it made almost no difference.
+
+This exam was seen three times: once with a mistake in the training rows, once after fixing it, and once after leaving out the growing facts. So it is a little less strict than a first look.
 
 ## What happens when a model sees the future
 
@@ -72,6 +93,8 @@ python train_model.py
 python who_left.py
 python make_replay.py
 python replay.py
+python when_left.py
+python train_when.py
 ```
 
 | File | What it does |
@@ -82,6 +105,8 @@ python replay.py
 | `who_left.py` | decides who left, and checks the official answers |
 | `make_replay.py` | builds answers and facts for 15 months |
 | `replay.py` | finds missing payments, learns from the past, predicts the next month, and repeats |
+| `when_left.py` | finds out how many days each customer stayed |
+| `train_when.py` | trains the survival model and tests it over 180 days |
 
 The tests need no download. They use a few made-up customers.
 
