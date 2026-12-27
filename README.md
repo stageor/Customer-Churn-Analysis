@@ -69,6 +69,29 @@ This first exam used the official answers: trained on February 2017, tested on 9
 
 The last row is a warning, not a result. It shows how good a model looks when data from the month itself slips in. All numbers in this table are too kind, because some of the official "leavers" had already paid.
 
+## How it is built
+
+```mermaid
+flowchart LR
+    A[CSV files, 34 GB] --> B[make_tables.py]
+    B --> C[(Parquet tables, one folder per month)]
+    C --> D[make_facts.py, nothing after the last known day]
+    D --> E[30 facts per customer]
+    E --> F[replay.py learns from past months]
+    F --> G[Call list for the next month]
+    G -->|one month later| F
+```
+
+| Choice | Reason | What I left out |
+|---|---|---|
+| Spark on one laptop | It reads the data in pieces, so 410 million rows never have to fit into memory | pandas, which loads everything at once |
+| Listening is saved in one folder per month | A program opens only the months it needs, not all 27 | One big table |
+| All data goes through one function that cuts off later days | There is only one place where the future could slip in, so one test can guard it | A date filter in every query |
+| Spark makes the facts, scikit-learn trains the model | After the facts there is one row per customer, and that fits into memory | Training in Spark, which is slower for small tables |
+| A new model every month | An old model falls behind after its first month | One model for the whole year |
+
+**With ten times more data** the same Spark code could run on a group of computers, because it already works in pieces. The training would need a change: it would have to learn from a part of the customers, or also move to Spark. In a company, a scheduler would start the programs every month, and an alarm would stop the run when a payment method suddenly loses 20% of its customers.
+
 ## What it can't tell
 
 - **Whether a call helps.** The data doesn't say what happens when a customer is contacted, so this project says "at risk", never "saved".
