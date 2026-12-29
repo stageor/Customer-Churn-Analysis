@@ -83,6 +83,15 @@ The small table with three facts already finds 31.8% of the leavers. It is there
 
 ## How it is built
 
+Follow one month, for example February 2017.
+
+- **The raw files.** Payments, listening days and customers come as CSV files, 34 GB together. Reading all of them for each question would take very long, so `make_tables.py` saves them once as Parquet tables, with one folder for each month of listening.
+- **The cut.** To predict February, the program may only know what happened up to 31 January. Everything later is cut off in one place.
+- **The facts.** Spark turns millions of rows into one row for each customer, with 30 facts.
+- **The learning.** The model looks at six past months where the answer is already known, and learns what customers looked like before they left.
+- **The list.** It gives every customer a chance of leaving. The highest 5% go on the call list.
+- **The score.** One month later, the real answers are known. The program counts how many people on the list really left, and the next month begins.
+
 ```mermaid
 flowchart LR
     A[CSV files, 34 GB] --> B[make_tables.py]
@@ -152,6 +161,14 @@ The last row is a warning, not a result. It shows how good a model looks when da
 
 </details>
 
+## Where this could be used
+
+The same question comes up wherever customers pay every month: phone and internet, insurance, gyms, software and energy. The data looks different, but three ideas stay the same:
+
+- **Decide first how many customers can be contacted.** A model that is good for 50 calls is not always the best one for 5,000.
+- **Use only what was known at that time.** If not, the test looks great and the real month does not.
+- **Compare with something simple.** If a small table is nearly as good, the small table is the better choice.
+
 ## What I learned
 
 - **Check the answers before training the model.** The official answers look ready to use, but 29% of the official "leavers" had already paid for more time.
@@ -165,6 +182,12 @@ The last row is a warning, not a result. It shows how good a model looks when da
 - **How it does on months nobody has looked at.** I found some of the missing payments while studying the exam months September and December 2016, so these two are not completely fresh exams. One day of December (19,211 customers) was left out of the exam for the same reason.
 - **What happens today.** The data ends in March 2017.
 - **Which payment came first on the same day.** The data has dates but no clock times. Two facts tell the model when someone paid and cancelled on the same day.
+
+## What I would build next
+
+- Better percentages for the second model. Its order is good, but it is too sure of itself.
+- A way to measure if a call helps. This needs a test with two groups, one that is called and one that is not.
+- An alarm that stops the run by itself when a payment method suddenly loses many customers.
 
 ## How to run it
 
