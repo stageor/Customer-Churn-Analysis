@@ -31,6 +31,19 @@ This project works with real data from KKBox: 23 million payments, 410 million d
 | pytest | 32 tests, one of them checks that the model can not see the future |
 | GitHub Actions | runs the tests after every push |
 
+## The problem in plain words
+
+A music service loses about 4% of its paying customers every month. That sounds small, but with 800,000 customers it is more than 30,000 people, every month. The company could call some of them and ask what is wrong. It can not call everybody.
+
+So the question is not only "who will leave?" The useful question is: **if I can make only a few calls, whom do I call first?**
+
+Imagine 1,000 customers. Next month, about 38 of them will leave, but nobody knows which ones. The company has time for 50 calls.
+
+- With 50 calls at random, it reaches about 2 of them.
+- With the 50 names from this model, it reaches about 20.
+
+It is the same work for the people on the phone, with about ten times more of the right customers.
+
 ## Results
 
 Eight exam months, July 2016 to February 2017, with 750,000 to 875,000 paying customers each. About 4% of them leave every month. The company can call 5% of its customers. The table shows the average of the eight months.
@@ -49,6 +62,14 @@ Eight exam months, July 2016 to February 2017, with 750,000 to 875,000 paying cu
 - **Clean data can matter more than a better model.** In September 2016, removing the false leavers from training raised the right calls from 29.1% to 36.1% with the same model. In most other months the difference was small, and in January 2017 it was slightly worse.
 
 Free trials are not counted. In November 2016, 96% of the customers on a free 7-day trial left. Finding them is easy and makes any model look better than it is.
+
+### How to read the table
+
+- **Calls that reach a leaver:** out of all calls, how many go to a person who really leaves. 39.5% means about 4 of 10 calls.
+- **Leavers found:** out of all people who leave, how many are on the call list. 51.8% means about half.
+- **Log loss:** shows if the percentages of the model can be trusted. A model that is very sure and wrong gets a bad score. Lower is better.
+
+The small table with three facts already finds 31.8% of the leavers. It is there to keep the project honest: a big model is only worth the work if it is clearly better than something simple.
 
 ## What makes it different
 
@@ -82,6 +103,16 @@ flowchart LR
 | A new model every month | An old model falls behind after its first month | One model for the whole year |
 
 **With ten times more data** the same Spark code could run on a group of computers, because it already works in pieces. The training would need a change: it would have to learn from a part of the customers, or also move to Spark. In a company, a scheduler would start the programs every month, and an alarm would stop the run when a payment method suddenly loses 20% of its customers.
+
+### The 30 facts
+
+| Group | How many | Examples |
+|---|---|---|
+| Payments | 18 | does the membership renew by itself, was the last action a cancel, length and price of the plan, days until the membership ends, how often the customer came back late |
+| Listening | 9 | days with music in the last 7, 30 and 90 days, hours in the last 30 days and in the 30 days before, days since the last song |
+| Customer | 3 | city, way of registration, days since registration |
+
+Some facts are pairs on purpose. Hours in the last 30 days say how much a person listens. Together with the 30 days before, they say if the person is listening less than usual, and this can be a sign that somebody is leaving.
 
 <details>
 <summary><b>Second model: when will a customer leave?</b></summary>
@@ -120,6 +151,13 @@ This first exam used the official answers: trained on February 2017, tested on 9
 The last row is a warning, not a result. It shows how good a model looks when data from the month itself slips in. All numbers in this table are too kind, because some of the official "leavers" had already paid.
 
 </details>
+
+## What I learned
+
+- **Check the answers before training the model.** The official answers look ready to use, but 29% of the official "leavers" had already paid for more time.
+- **A sudden jump is often a data problem.** When 18% of customers seemed to leave in one month, it was not a crisis at the company. Their payments were missing from the data.
+- **A score that looks too good is a warning.** When data from the month itself slips in, the right calls go from 73.5% to 93.7%. Nobody could repeat this in real life, because the future is not known yet.
+- **A model needs care after it is finished.** The one that was never trained again fell behind after its first month.
 
 ## What it can't tell
 
