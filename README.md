@@ -12,21 +12,11 @@ This project works with real data from KKBox: 23 million payments, 410 million d
 
 *1,000 dots stand for all customers of a month. The filled orange ones are leavers you reach. Choose how many calls you can make and see how many leavers you find. The results are real, the customers on the list are invented.*
 
-## Contents
-
-- [In short](#in-short)
-- [The problem in plain words](#the-problem-in-plain-words)
-- [Results](#results)
-- [What makes it different](#what-makes-it-different)
-- [How it is built](#how-it-is-built)
-- [What the tests check](#what-the-tests-check)
-- [Where this could be used](#where-this-could-be-used)
-- [What I learned](#what-i-learned)
-- [What it can't tell](#what-it-cant-tell)
-- [What I would build next](#what-i-would-build-next)
-- [How to run it](#how-to-run-it)
-- [Words used here](#words-used-here)
-- [Credits](#credits)
+| | |
+|---|---|
+| **The project** | [In short](#in-short) · [The problem in plain words](#the-problem-in-plain-words) · [Results](#results) · [What makes it different](#what-makes-it-different) · [How it is built](#how-it-is-built) |
+| **Thinking behind it** | [What I learned](#what-i-learned) · [Limits](#limits) · [What comes next](#what-comes-next) · [Where this could be used](#where-this-could-be-used) |
+| **Try it and look inside** | [Run it](#run-it) · [What the tests check](#what-the-tests-check) · [Credits](#credits) |
 
 ## In short
 
@@ -164,7 +154,8 @@ Payments, listening days and registrations all pass through it. The test adds pa
 
 There is one more way to cheat by accident. The answer for a month is not known when the month ends, because a customer still has 30 days to come back. So the model for July 2016 may learn from May, but not from June. `months_we_can_learn_from` in `replay.py` takes care of this.
 
-### When does a customer count as "left"?
+<details>
+<summary><b>When does a customer count as "left"?</b></summary>
 
 This sounds simple, but it decides everything after it. The rule is the one from the code that KKBox published:
 
@@ -173,7 +164,10 @@ This sounds simple, but it decides everything after it. The rule is the one from
 3. If a customer cancels before that payment, the end can move to an earlier day.
 4. No payment within 30 days after the end means: this customer left.
 
-### Finding payments that are missing
+</details>
+
+<details>
+<summary><b>Finding payments that are missing</b></summary>
 
 Normally 1 or 2 of 100 customers with automatic payment leave in a month. So the program looks at each payment method, and also at each method and end day together. If a group has at least 1,000 customers and 20 or more of 100 seem to leave at once, the payments are missing, not the customers.
 
@@ -191,7 +185,10 @@ Normally 1 or 2 of 100 customers with automatic payment leave in a month. So the
 
 Most of these months are used for learning. If the wrong leavers stay in, the model learns that a certain payment method makes people leave. That is not true, and it costs right calls later.
 
-### The model
+</details>
+
+<details>
+<summary><b>The model</b></summary>
 
 The first model is gradient boosting from scikit-learn (`HistGradientBoostingClassifier`). It builds small decision trees one after the other, and each tree repairs mistakes of the trees before it. I chose it for three reasons: it is fast with millions of rows, it can work with empty values, and it does not need the facts to be on the same scale.
 
@@ -203,6 +200,8 @@ The first model is gradient boosting from scikit-learn (`HistGradientBoostingCla
 | Random number | always 1 | same data gives the same model |
 
 One detail in the score is easy to miss. If many customers get exactly the same chance, somebody must decide who is called first. The program lets a random number decide. Without this, the order of the customers in the file could make a score better or worse.
+
+</details>
 
 ### The 30 facts
 
@@ -282,18 +281,25 @@ The last row is a warning, not a result. It shows how good a model looks when da
 
 </details>
 
-## What the tests check
+## What I learned
 
-There are 32 tests. They use a few customers that I made up, like Anna, Ben and Cara, so I know the right answer for each of them.
+- **Check the answers before training the model.** The official answers look ready to use, but 29% of the official "leavers" had already paid for more time.
+- **A sudden jump is often a data problem.** When 18% of customers seemed to leave in one month, it was not a crisis at the company. Their payments were missing from the data.
+- **A score that looks too good is a warning.** When data from the month itself slips in, the right calls go from 73.5% to 93.7%. Nobody could repeat this in real life, because the future is not known yet.
+- **A model needs care after it is finished.** The one that was never trained again fell behind after its first month.
 
-| File | Tests | Examples |
-|---|---|---|
-| `test_make_facts.py` | 8 | Data from the future changes nothing. A customer without any history still gets a row. A cancel on the same day comes last |
-| `test_when_left.py` | 8 | Later payments change nothing. Missing payments are not leavers. Training ends before the exam starts |
-| `test_who_left.py` | 4 | Who left and who stayed. The replay learns only from answers that were known in time |
-| `test_replay.py` | 4 | Only the method with missing payments is found, not the others. Free trials are left out |
-| `test_train_model.py` | 4 | The model never gets the answer or the customer number. The order of customers does not help |
-| `test_make_page_data.py` | 4 | The invented customers of the page make sense, and are the same each time |
+## Limits
+
+- **Whether a call helps.** The data doesn't say what happens when a customer is contacted, so this project says "at risk", never "saved".
+- **How it does on months nobody has looked at.** I found some of the missing payments while studying the exam months September and December 2016, so these two are not completely fresh exams. One day of December (19,211 customers) was left out of the exam for the same reason.
+- **What happens today.** The data ends in March 2017.
+- **Which payment came first on the same day.** The data has dates but no clock times. Two facts tell the model when someone paid and cancelled on the same day.
+
+## What comes next
+
+- Better percentages for the second model. Its order is good, but it is too sure of itself.
+- A way to measure if a call helps. This needs a test with two groups, one that is called and one that is not.
+- An alarm that stops the run by itself when a payment method suddenly loses many customers.
 
 ## Where this could be used
 
@@ -303,27 +309,7 @@ The same question comes up wherever customers pay every month: phone and interne
 - **Use only what was known at that time.** If not, the test looks great and the real month does not.
 - **Compare with something simple.** If a small table is nearly as good, the small table is the better choice.
 
-## What I learned
-
-- **Check the answers before training the model.** The official answers look ready to use, but 29% of the official "leavers" had already paid for more time.
-- **A sudden jump is often a data problem.** When 18% of customers seemed to leave in one month, it was not a crisis at the company. Their payments were missing from the data.
-- **A score that looks too good is a warning.** When data from the month itself slips in, the right calls go from 73.5% to 93.7%. Nobody could repeat this in real life, because the future is not known yet.
-- **A model needs care after it is finished.** The one that was never trained again fell behind after its first month.
-
-## What it can't tell
-
-- **Whether a call helps.** The data doesn't say what happens when a customer is contacted, so this project says "at risk", never "saved".
-- **How it does on months nobody has looked at.** I found some of the missing payments while studying the exam months September and December 2016, so these two are not completely fresh exams. One day of December (19,211 customers) was left out of the exam for the same reason.
-- **What happens today.** The data ends in March 2017.
-- **Which payment came first on the same day.** The data has dates but no clock times. Two facts tell the model when someone paid and cancelled on the same day.
-
-## What I would build next
-
-- Better percentages for the second model. Its order is good, but it is too sure of itself.
-- A way to measure if a call helps. This needs a test with two groups, one that is called and one that is not.
-- An alarm that stops the run by itself when a payment method suddenly loses many customers.
-
-## How to run it
+## Run it
 
 You need Python 3.11 or newer, Java 21, about 100 GB of free space, and a Kaggle account.
 
@@ -368,7 +354,21 @@ The folder `first_version` holds my earlier Power BI dashboard and the small Tel
 
 </details>
 
-## Words used here
+## What the tests check
+
+There are 32 tests. They use a few customers that I made up, like Anna, Ben and Cara, so I know the right answer for each of them.
+
+| File | Tests | Examples |
+|---|---|---|
+| `test_make_facts.py` | 8 | Data from the future changes nothing. A customer without any history still gets a row. A cancel on the same day comes last |
+| `test_when_left.py` | 8 | Later payments change nothing. Missing payments are not leavers. Training ends before the exam starts |
+| `test_who_left.py` | 4 | Who left and who stayed. The replay learns only from answers that were known in time |
+| `test_replay.py` | 4 | Only the method with missing payments is found, not the others. Free trials are left out |
+| `test_train_model.py` | 4 | The model never gets the answer or the customer number. The order of customers does not help |
+| `test_make_page_data.py` | 4 | The invented customers of the page make sense, and are the same each time |
+
+<details>
+<summary><b>Words used here</b></summary>
 
 | Word | What it means |
 |---|---|
@@ -379,6 +379,8 @@ The folder `first_version` holds my earlier Power BI dashboard and the small Tel
 | ROC AUC | Shows how good the order of a model is. 0.5 is guessing, 1 is perfect |
 | Data leak | Something from the future or from the answer slips into the data that the model may see |
 | Survival analysis | A way to learn how long something lasts, also when some of it has not ended yet |
+
+</details>
 
 ## Credits
 
