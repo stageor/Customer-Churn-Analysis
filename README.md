@@ -12,6 +12,22 @@ This project works with real data from KKBox: 23 million payments, 410 million d
 
 *1,000 dots stand for all customers of a month. The filled orange ones are leavers you reach. Choose how many calls you can make and see how many leavers you find. The results are real, the customers on the list are invented.*
 
+## Contents
+
+- [In short](#in-short)
+- [The problem in plain words](#the-problem-in-plain-words)
+- [Results](#results)
+- [What makes it different](#what-makes-it-different)
+- [How it is built](#how-it-is-built)
+- [What the tests check](#what-the-tests-check)
+- [Where this could be used](#where-this-could-be-used)
+- [What I learned](#what-i-learned)
+- [What it can't tell](#what-it-cant-tell)
+- [What I would build next](#what-i-would-build-next)
+- [How to run it](#how-to-run-it)
+- [Words used here](#words-used-here)
+- [Credits](#credits)
+
 ## In short
 
 | If the company calls 5% of its customers | Leavers found |
@@ -63,6 +79,27 @@ Eight exam months, July 2016 to February 2017, with 750,000 to 875,000 paying cu
 
 Free trials are not counted. In November 2016, 96% of the customers on a free 7-day trial left. Finding them is easy and makes any model look better than it is.
 
+### Month by month
+
+An average can hide a bad month, so here is every exam month of the best way.
+
+| Month | Paying customers | Really left | Model expected | Calls | Calls that reach a leaver | Leavers found |
+|---|---|---|---|---|---|---|
+| July 2016 | 751,030 | 4.0% | 4.4% | 37,552 | 41.1% | 51.0% |
+| August 2016 | 783,331 | 3.7% | 5.1% | 39,167 | 37.5% | 50.7% |
+| September 2016 | 819,500 | 4.0% | 4.5% | 40,975 | 36.1% | 45.8% |
+| October 2016 | 831,414 | 3.6% | 4.1% | 41,571 | 38.5% | 52.8% |
+| November 2016 | 835,569 | 3.6% | 3.8% | 41,778 | 38.2% | 53.8% |
+| December 2016 | 833,510 | 3.7% | 3.8% | 41,676 | 40.4% | 54.9% |
+| January 2017 | 862,894 | 4.2% | 4.0% | 43,145 | 45.7% | 54.0% |
+| February 2017 | 875,516 | 3.8% | 3.8% | 43,776 | 38.8% | 51.2% |
+
+In the worst month the model still finds 46 of 100 leavers. The small table with three facts never gets above 34.
+
+**One month in people, not percent.** In February 2017 about 33,200 customers left. With 43,776 calls at random, the company would reach about 1,660 of them. With the list of this model, it is about 17,000.
+
+The model is also good at the whole order, not only at the top of the list. The average ROC AUC of the eight months is 0.897. This number says how often the model gives a leaver a higher chance than a customer who stays: about 90 times out of 100. The small table gets 0.832, and guessing gets 0.5.
+
 ### How to read the table
 
 - **Calls that reach a leaver:** out of all calls, how many go to a person who really leaves. 39.5% means about 4 of 10 calls.
@@ -113,6 +150,60 @@ flowchart LR
 
 **With ten times more data** the same Spark code could run on a group of computers, because it already works in pieces. The training would need a change: it would have to learn from a part of the customers, or also move to Spark. In a company, a scheduler would start the programs every month, and an alarm would stop the run when a payment method suddenly loses 20% of its customers.
 
+### One function guards the future
+
+This is the most important function of the project, and it is very short:
+
+```python
+def known_on(table, date_column, last_day):
+    # all data goes through here, so nothing from future can get in
+    return table.where(F.col(date_column) <= F.lit(last_day))
+```
+
+Payments, listening days and registrations all pass through it. The test adds payments, listening and customers from the future and makes the facts again. If one single fact changes, the test is red. A second test checks the test itself: it lets the future in on purpose, and then the facts must change.
+
+There is one more way to cheat by accident. The answer for a month is not known when the month ends, because a customer still has 30 days to come back. So the model for July 2016 may learn from May, but not from June. `months_we_can_learn_from` in `replay.py` takes care of this.
+
+### When does a customer count as "left"?
+
+This sounds simple, but it decides everything after it. The rule is the one from the code that KKBox published:
+
+1. Take every customer whose membership ends in this month.
+2. Look for the next payment. An early payment, before the end, counts too.
+3. If a customer cancels before that payment, the end can move to an earlier day.
+4. No payment within 30 days after the end means: this customer left.
+
+### Finding payments that are missing
+
+Normally 1 or 2 of 100 customers with automatic payment leave in a month. So the program looks at each payment method, and also at each method and end day together. If a group has at least 1,000 customers and 20 or more of 100 seem to leave at once, the payments are missing, not the customers.
+
+| Month | Customers left out |
+|---|---|
+| December 2015 | 29,844 |
+| January 2016 | 15,948 |
+| February 2016 | 39,072 |
+| March 2016 | 88,908 |
+| April 2016 | 5,252 |
+| May 2016 | 13,212 |
+| June 2016 | 3,400 |
+| December 2016 | 19,211 |
+| All other months | 0 |
+
+Most of these months are used for learning. If the wrong leavers stay in, the model learns that a certain payment method makes people leave. That is not true, and it costs right calls later.
+
+### The model
+
+The first model is gradient boosting from scikit-learn (`HistGradientBoostingClassifier`). It builds small decision trees one after the other, and each tree repairs mistakes of the trees before it. I chose it for three reasons: it is fast with millions of rows, it can work with empty values, and it does not need the facts to be on the same scale.
+
+| Setting | Value | Why |
+|---|---|---|
+| Learning rate | 0.08 | small steps, so one tree can not decide too much |
+| Most trees | 1,000 | it can stop earlier, the first model needed only 205 |
+| Early stopping | on, with 10% of the rows | it stops when new trees do not help any more |
+| Random number | always 1 | same data gives the same model |
+
+One detail in the score is easy to miss. If many customers get exactly the same chance, somebody must decide who is called first. The program lets a random number decide. Without this, the order of the customers in the file could make a score better or worse.
+
 ### The 30 facts
 
 | Group | How many | Examples |
@@ -122,6 +213,36 @@ flowchart LR
 | Customer | 3 | city, way of registration, days since registration |
 
 Some facts are pairs on purpose. Hours in the last 30 days say how much a person listens. Together with the 30 days before, they say if the person is listening less than usual, and this can be a sign that somebody is leaving.
+
+<details>
+<summary><b>All 30 facts, one by one</b></summary>
+
+| Fact in the code | What it says |
+|---|---|
+| `renews_automatically` | the last payment renews by itself |
+| `last_action_was_cancel` | the last thing in the list is a cancel |
+| `paid_on_last_day`, `cancelled_on_last_day` | what happened on the last day with a payment or a cancel. The data has no clock times, so both are saved |
+| `plan_days`, `plan_price`, `last_paid` | length and price of the last plan, and what was really paid |
+| `payment_method` | number of the payment method |
+| `days_since_last_payment`, `days_since_first_payment` | how fresh and how old the customer is |
+| `days_until_end` | days until the membership ends |
+| `payments`, `payments_90_days` | payments in the whole time and in the last 90 days |
+| `cancels` | how often the customer cancelled |
+| `times_came_back_late` | how often the customer was away for 30 days or more and came back |
+| `different_plans` | how many different plan lengths |
+| `share_automatic` | share of payments that renew by themselves |
+| `total_paid` | all money together |
+| `listening_days_7`, `listening_days_30`, `listening_days_90` | days with music in the last 7, 30 and 90 days |
+| `listening_days_30_before` | the same for the 30 days before that |
+| `hours_30`, `hours_30_before` | hours of music, last 30 days and the 30 days before |
+| `songs_30` | songs in the last 30 days |
+| `share_finished_30` | share of these songs that were played to the end |
+| `days_since_last_listening` | days since the last song |
+| `city`, `registered_how`, `days_since_registration` | from the customer list |
+
+Some rows in the raw data say that a person listened for more than 24 hours in one day, or for less than zero. These hours are not counted, but the day is.
+
+</details>
 
 <details>
 <summary><b>Second model: when will a customer leave?</b></summary>
@@ -160,6 +281,19 @@ This first exam used the official answers: trained on February 2017, tested on 9
 The last row is a warning, not a result. It shows how good a model looks when data from the month itself slips in. All numbers in this table are too kind, because some of the official "leavers" had already paid.
 
 </details>
+
+## What the tests check
+
+There are 32 tests. They use a few customers that I made up, like Anna, Ben and Cara, so I know the right answer for each of them.
+
+| File | Tests | Examples |
+|---|---|---|
+| `test_make_facts.py` | 8 | Data from the future changes nothing. A customer without any history still gets a row. A cancel on the same day comes last |
+| `test_when_left.py` | 8 | Later payments change nothing. Missing payments are not leavers. Training ends before the exam starts |
+| `test_who_left.py` | 4 | Who left and who stayed. The replay learns only from answers that were known in time |
+| `test_replay.py` | 4 | Only the method with missing payments is found, not the others. Free trials are left out |
+| `test_train_model.py` | 4 | The model never gets the answer or the customer number. The order of customers does not help |
+| `test_make_page_data.py` | 4 | The invented customers of the page make sense, and are the same each time |
 
 ## Where this could be used
 
@@ -233,3 +367,19 @@ The tests need no download. They use a few made-up customers.
 The folder `first_version` holds my earlier Power BI dashboard and the small Telco dataset (7,043 customers) behind it.
 
 </details>
+
+## Words used here
+
+| Word | What it means |
+|---|---|
+| Churn | Customers who leave |
+| Spark | A program that reads very big data in pieces and works on many pieces at once |
+| Parquet | A file format that saves each column on its own, so a program can read only what it needs |
+| Log loss | Shows if the percentages of a model can be trusted. Lower is better |
+| ROC AUC | Shows how good the order of a model is. 0.5 is guessing, 1 is perfect |
+| Data leak | Something from the future or from the answer slips into the data that the model may see |
+| Survival analysis | A way to learn how long something lasts, also when some of it has not ended yet |
+
+## Credits
+
+The data is from the [WSDM KKBox Churn Prediction Challenge](https://www.kaggle.com/c/kkbox-churn-prediction-challenge) on Kaggle. KKBox has nothing to do with this project.
