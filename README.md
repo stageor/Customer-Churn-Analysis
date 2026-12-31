@@ -34,12 +34,12 @@ This project works with real data from KKBox: 23 million payments, 410 million d
 | Apache Spark | reads the 34 GB and makes 30 facts per customer |
 | Parquet | a file format, so a program opens only the months it needs |
 | scikit-learn | trains the models |
-| pytest | 32 tests, one of them checks that the model can not see the future |
+| pytest | 32 tests, one of them checks that the model cannot see the future |
 | GitHub Actions | runs the tests after every push |
 
 ## The problem in plain words
 
-A music service loses about 4% of its paying customers every month. That sounds small, but with 800,000 customers it is more than 30,000 people, every month. The company could call some of them and ask what is wrong. It can not call everybody.
+A music service loses about 4% of its paying customers every month. That sounds small, but with 800,000 customers it is more than 30,000 people, every month. The company could call some of them and ask what is wrong. It cannot call everybody.
 
 So the question is not only "who will leave?" The useful question is: **if I can make only a few calls, whom do I call first?**
 
@@ -84,7 +84,7 @@ An average can hide a bad month, so here is every exam month of the best way.
 | January 2017 | 862,894 | 4.2% | 4.0% | 43,145 | 45.7% | 54.0% |
 | February 2017 | 875,516 | 3.8% | 3.8% | 43,776 | 38.8% | 51.2% |
 
-In the worst month the model still finds 46 of 100 leavers. The small table with three facts never gets above 34.
+In the worst month the model still finds 46% of the leavers. The small table with three facts never gets above 34%.
 
 **One month in people, not percent.** In February 2017 about 33,200 customers left. With 43,776 calls at random, the company would reach about 1,660 of them. With the list of this model, it is about 17,000.
 
@@ -169,7 +169,7 @@ This sounds simple, but it decides everything after it. The rule is the one from
 <details>
 <summary><b>Finding payments that are missing</b></summary>
 
-Normally 1 or 2 of 100 customers with automatic payment leave in a month. So the program looks at each payment method, and also at each method and end day together. If a group has at least 1,000 customers and 20 or more of 100 seem to leave at once, the payments are missing, not the customers.
+Normally 1 or 2% of customers with automatic payment leave in a month. So the program looks at each payment method, and also at each method and end day together. If a group has at least 1,000 customers and 20% or more seem to leave at once, the payments are missing, not the customers.
 
 | Month | Customers left out |
 |---|---|
@@ -194,7 +194,7 @@ The first model is gradient boosting from scikit-learn (`HistGradientBoostingCla
 
 | Setting | Value | Why |
 |---|---|---|
-| Learning rate | 0.08 | small steps, so one tree can not decide too much |
+| Learning rate | 0.08 | small steps, so one tree cannot decide too much |
 | Most trees | 1,000 | it can stop earlier, the first model needed only 205 |
 | Early stopping | on, with 10% of the rows | it stops when new trees do not help any more |
 | Random number | always 1 | same data gives the same model |
@@ -356,6 +356,9 @@ The folder `first_version` holds my earlier Power BI dashboard and the small Tel
 
 ## What the tests check
 
+<details>
+<summary><b>See the tests</b></summary>
+
 There are 32 tests. They use a few customers that I made up, like Anna, Ben and Cara, so I know the right answer for each of them.
 
 | File | Tests | Examples |
@@ -366,6 +369,8 @@ There are 32 tests. They use a few customers that I made up, like Anna, Ben and 
 | `test_replay.py` | 4 | Only the method with missing payments is found, not the others. Free trials are left out |
 | `test_train_model.py` | 4 | The model never gets the answer or the customer number. The order of customers does not help |
 | `test_make_page_data.py` | 4 | The invented customers of the page make sense, and are the same each time |
+
+</details>
 
 <details>
 <summary><b>Words used here</b></summary>
